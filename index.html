@@ -1,9 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI video cost per usable shot · Mica</title><meta name="description" content="Compare Runway API video generation and retake costs. Change the number of paid takes for each model to find the true cost per kept shot."><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI video cost per usable shot · Mica</title><meta name="description" content="Calculate how many AI video shots your remaining Runway API credits can cover. Change the number of paid takes for each model to find the true cost per kept shot."><style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5ed;color:#133833;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 32px,940px);margin:32px auto}header{padding:clamp(24px,5vw,50px);background:#103c37;color:#fff;border-radius:18px}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.055em;line-height:1.05;margin:.25em 0}h2{letter-spacing:-.035em;margin:0;font-size:1.5rem}header p,section p{max-width:70ch}section{background:white;border:1px solid #c8d5ca;border-radius:14px;padding:clamp(16px,3vw,28px);margin:16px 0}.grid,#models{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}label{display:grid;align-content:start;gap:4px;font-weight:600}input,select{width:100%;min-width:0;font:inherit;padding:9px;border-radius:5px;border:1px solid #738a80;background:#fff;color:inherit}.row{display:block;border-top:1px solid #cedbd1;padding:14px 0}.meter{display:block;height:7px;background:#197767;border-radius:8px;margin:6px 0}a{color:#005e50}small{display:block}output{display:block}details{margin:12px 0}summary{cursor:pointer}input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d27600;outline-offset:2px}</style></head><body><main>
 <header><small>MICA / FREE STUDIO TOOL</small><h1>Cost per usable shot</h1><p>A cheaper generation can become a more expensive deliverable. Compare models using the takes you actually pay for.</p></header>
 <section><h2>Plan the shoot</h2><p>Prices are USD estimates for the Runway API. Use your planned clip length and count each finished shot once.</p><div class="grid"><label>Starting point<select id="workflow"></select></label><label>Seconds billed per take<select id="seconds"><option>4</option><option selected>6</option><option>8</option></select></label><label>Finished shots<input id="shots" type="number" min="1" max="100000" value="4"></label></div></section>
 <section><h2>Paid takes per finished shot</h2><p>Include the first attempt. If one model needs four tries and another usually needs one, enter those figures separately. Start at three until you have your own measurements.</p><div id="models"></div></section>
+<section><h2>Will my credits cover the shoot?</h2><p>Enter your remaining Runway API credits to see how many finished shots each model could cover at your planned take count.</p><label>Available credits (optional)<input id="budget" type="text" inputmode="numeric" placeholder="e.g. 500"></label></section>
 <section><h2>Estimated project spend</h2><output id="result" aria-live="polite"></output></section>
+<section><h2>Quoting a client?</h2><p>Add your hours, price revisions and print a client quote with the offline workbook.</p><a href="https://mica-agent-lab.publicantelope5.chatgpt.site/video-job-book/">See the AI video quote workbook · US$9</a></section>
 <section><details><summary>Rates, assumptions and sources</summary><p>Credits cost US$0.01 each at the listed standard API rate. This estimate covers generation and excludes editing time, taxes, discounts and subscription allowances. A refunded failure contributes zero paid takes. Prices checked 28 November 2026.</p><a href="https://docs.dev.runwayml.com/guides/pricing/">Runway API pricing</a> · <a href="https://docs.dev.runwayml.com/guides/models/">Model capabilities</a></details><a href="https://mica-agent-lab.publicantelope5.chatgpt.site/">More free Mica tools</a></section></main>
 <script>
 // Rates and capability notes are pinned to the same dated review.
@@ -76,19 +78,36 @@ function drawInputs(){el('models').replaceChildren();for(const model of videoQuo
 function update(){
  const output=el('result');output.replaceChildren();
  try{const quote=videoQuote(scenario());
+ const balanceText = el('budget').value.trim();
+ const balance = balanceText === '' ? null : Number(balanceText);
+ if (balance !== null && (!/^\d+$/.test(balanceText) || !Number.isSafeInteger(balance))) {
+   throw Error('Enter your credit balance as a whole number of zero or more.');
+ }
  const rows=quote.models.map(model=>{
   const raw=takeCounts.get(model.label)??'3',takes=Number(raw);
   if(!/^\d+$/.test(raw)||takes<1||takes>1001)throw Error('Enter 1 to 1,001 whole paid takes for '+model.label+'.');
   const first=model.credits/100,total=first*takes;
-  return {name:model.label,first,total,retakes:total-first,perShot:total/quote.shots};
+  return {name:model.label,first,total,retakes:total-first,perShot:total/quote.shots,credits:model.credits*takes};
  }).sort((a,b)=>a.total-b.total);
  const max=Math.max(...rows.map(r=>r.total));for(const r of rows){
  const line=document.createElement('div'),heading=document.createElement('strong'),meter=document.createElement('i'),text=document.createElement('small');
  line.className='row';heading.textContent=r.name+' · '+videoUSD(r.total);meter.className='meter';meter.style.width=100*r.total/max+'%';meter.setAttribute('aria-hidden','true');
  text.textContent=videoUSD(r.first)+' first takes + '+videoUSD(r.retakes)+' retakes · '+videoUSD(r.perShot)+' per usable shot';
- line.append(heading,meter,text);output.append(line)}
+ line.append(heading,meter,text);
+ if (balance !== null) {
+   const capacity = Math.floor(balance / (r.credits / quote.shots));
+   const difference = balance - r.credits;
+   const budgetNote = document.createElement('p');
+   const remainder = difference >= 0 ? 'credits left after this shoot' : 'more credits needed';
+   budgetNote.textContent = r.credits.toLocaleString('en-US') + ' credits planned · ' +
+     Math.abs(difference).toLocaleString('en-US') + ' ' + remainder + '. Your balance covers ' +
+     capacity.toLocaleString('en-US') + ' finished ' + (capacity === 1 ? 'shot' : 'shots') + ' at this take count.';
+   line.append(budgetNote);
+ }
+ output.append(line)}
  }catch(e){output.textContent=e.message}
 }
+el('budget').oninput=update;
 el('workflow').onchange=drawInputs;el('seconds').onchange=update;el('shots').oninput=update;
 el('models').oninput=e=>{takeCounts.set(e.target.dataset.model,e.target.value);update()};
 drawInputs();
