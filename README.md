@@ -17,6 +17,10 @@ Prices use [Runway’s standard API pricing](https://docs.dev.runwayml.com/guide
 
 [A video generation failed. Where did the credits go?](guides/failed-video-generation-credits.md) Follow a charge through usage history and reproduce a 140-credit project that appears to spend 220.
 
+## Did the right project files reach your editor?
+
+[Try a sample delivery in Mica Project History](https://chloehungdev.github.io/mica-video-cost-calculator/project-history/?utm_source=github&utm_medium=readme). Compare approved files with a receiving folder, see what changed or went missing, and restore a saved version. The free tool runs locally in your browser. No account or API key.
+
 ## Where did my Runway API credits go?
 
 [Open the usage report](https://chloehungdev.github.io/mica-video-cost-calculator/runway-usage.html) and load a Runway organization usage JSON response. It ranks models by credits and shows the daily totals. The example works without a file or an API key. Reporting is based on the daily model rows. Optional tag groupings can overlap, so they are excluded from the sum. [Runway reporting documentation](https://docs.dev.runwayml.com/usage/request-tags/).
