@@ -1,4 +1,6 @@
-# Mica · Cost per usable shot
+# Mica · AI video cost per usable shot
+
+[How much did each usable clip actually cost? Try the batch review](https://chloehungdev.github.io/mica-video-cost-calculator/#actual-cost). Enter credits spent, takes generated and clips kept. For example, spending 600 credits on ten takes and keeping four means 150 credits per kept clip and a 40% keep rate. Zero usable clips is a valid result. The review works with your own figures from any single provider.
 
 [Download the offline calculator](https://github.com/chloehungdev/mica-video-cost-calculator/archive/refs/heads/main.zip), unzip it, and open **index.html**. It runs locally without an account or API key.
 
