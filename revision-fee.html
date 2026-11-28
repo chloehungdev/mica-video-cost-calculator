@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much should I charge for a video revision? · Mica</title>
+<meta name="description" content="Calculate the extra client fee needed after video revisions. Compare agreed fees with actual costs and your target profit margin. Free, private and offline-ready.">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#ecf1e9;color:#193830;font:16px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:2rem 1rem 4rem}a{color:#145c4f;text-underline-offset:.2em}h1{max-width:19ch;font-size:clamp(2.3rem,6vw,4rem);line-height:1.04;letter-spacing:-.055em;margin:.55em 0 .25em}h2{font-size:1.35rem;margin:0 0 .8rem}header p{max-width:60ch}.layout{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:2rem 0}section,article{padding:clamp(18px,4vw,32px);border-radius:16px;background:white}label{display:block;font-weight:600;margin:.8rem 0}input{display:block;width:100%;padding:.55rem;font:inherit;color:inherit;border:1px solid #84988f;border-radius:6px}article{background:#113d37;color:#f5faf5;align-self:start}article strong{display:block;color:#a6ffcf;font-size:clamp(2.6rem,6vw,4.2rem);line-height:1.15;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metric{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid #55716a;padding:.65rem 0}.metric b{font-variant-numeric:tabular-nums}summary{cursor:pointer}details{margin:1rem 0}.cta{display:inline-block;padding:.65rem 1rem;border-radius:6px;background:#174e43;color:white;font-weight:600}a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c97600;outline-offset:3px}@media(max-width:650px){.layout{grid-template-columns:1fr}}
+</style></head><body><main>
+<header><a href="./">Mica video tools</a><h1>How much should I charge for a video revision?</h1><p>A client approved an extra $50. You can still miss your target margin. Try this worked example or enter your own USD figures.</p></header>
+<div class="layout"><section><h2>Your job so far</h2>
+<label>Original client quote ($)<input id="quote" value="116.27" inputmode="decimal"></label>
+<label>Extra fees already approved ($)<input id="extra" value="50" inputmode="decimal"></label>
+<label>Total costs including the revision ($)<input id="cost" value="129.60" inputmode="decimal"></label>
+<label>Target profit margin (%)<input id="margin" value="25" inputmode="decimal"></label>
+</section><article aria-live="polite"><h2>Additional fee needed</h2><strong id="gap">$6.53</strong><p id="explanation">To reach a 25% margin on the costs entered.</p>
+<div id="breakdown"><div class="metric">Agreed fees<b id="agreed">$166.27</b></div><div class="metric">Current profit<b id="profit">$36.67</b></div><div class="metric">Target total fee<b id="target">$172.80</b></div></div></article></div>
+<details><summary>How is the fee calculated?</summary><p>Divide total cost by one minus the target margin, then round the target fee up to the next cent if needed. Subtract fees already agreed. Once the target is covered, the additional fee is zero. Include your labor and generation costs. The result excludes any costs you leave out.</p></details>
+<section><h2>Need to keep this job on file?</h2><p>This free check resets when you close it. The downloadable workbook lets you lock a quote, log each revision, save a job backup and print a client PDF.</p><a class="cta" href="https://mica-agent-lab.publicantelope5.chatgpt.site/video-job-book/#preview-title">Preview the US$9 workbook</a></section>
+</main><script>
+const el=id=>document.getElementById(id);
+function hundredths(id) {
+ const value=el(id).value.trim();
+ if (!/^\d{1,8}(\.\d{1,2})?$/.test(value)) return null;
+ const [whole, fraction='']=value.split('.');
+ return Number(whole)*100+Number(fraction.padEnd(2,'0'));
+}
+const usd=cents=>(cents/100).toLocaleString('en-US',{style:'currency',currency:'USD'});
+function render(){
+ const [quote,extra,cost,margin]=['quote','extra','cost','margin'].map(hundredths);
+ const valid=[quote,extra,cost,margin].every(v=>v!==null)&&margin<10000;
+ el('breakdown').hidden=!valid;
+ if(!valid){el('gap').textContent='—';el('explanation').textContent='Enter nonnegative amounts with up to two decimal places. The target margin must be below 100%.';return}
+ const target=Math.ceil(cost*10000/(10000-margin)),agreed=quote+extra;
+ el('gap').textContent=usd(Math.max(0,target-agreed));
+ el('explanation').textContent=target<=agreed?'The current fee already covers your target.':'To reach a '+margin/100+'% margin on the costs entered.';
+ el('agreed').textContent=usd(agreed);el('profit').textContent=usd(agreed-cost);el('target').textContent=usd(target);
+}
+document.addEventListener('input',render);render();
+</script></body></html>
