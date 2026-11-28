@@ -12,6 +12,16 @@ Prices use [Runway’s standard API pricing](https://docs.dev.runwayml.com/guide
 
 [Open the live calculator](https://chloehungdev.github.io/mica-video-cost-calculator/).
 
+## What if a rejected video take gets refunded?
+
+Try these two fictional receipts in the [free take ledger](https://mica-agent-lab.publicantelope5.chatgpt.site/tools/video-take-ledger/). The [offline download](https://github.com/chloehungdev/mica-video-cost-calculator/archive/refs/heads/main.zip) includes both files in the **examples** folder.
+
+1. Import **sample-takes.json**. Two takes cost 30 credits each. One was kept, so that usable clip cost 60 credits.
+2. Import **sample-refund.json**. It updates the rejected take to a confirmed net charge of zero using the same request ID. The dashboard now shows 30 credits per kept clip. The keep rate is still one in two.
+3. Save the merged log and reopen it for your next review. For real jobs, record refunds only when the provider confirms them. Use a separate wallet label per billing account.
+
+For Runway API projects, tags can help reconcile credits across a billing period. Daily project totals alone cannot identify which particular take received a refund. [Runway request tags and usage reporting](https://docs.dev.runwayml.com/usage/request-tags/)
+
 ## Development
 
 Edit the assumptions in video.mjs or the interface in template.html, then run `node build.mjs` to regenerate the standalone page. Run `node --test video.test.mjs` to verify the examples. No installation step is required.
