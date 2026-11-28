@@ -1,8 +1,8 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runway API credit usage by model · Mica</title><meta name="description" content="Open a Runway API usage JSON export locally to see total credits, model shares and daily spend. No API key needed.">
 <style>*{box-sizing:border-box}body{margin:0;background:#0c2023;color:#edfaf5;font:16px/1.5 system-ui}main{max-width:780px;margin:3rem auto;padding:0 18px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.05em}a{color:#a6efdb}section,details{padding:1.3rem;margin:1.2rem 0;background:#173134;border-radius:14px}label,output,strong{display:block}input,button{font:inherit;max-width:100%;margin:.6rem 0}button{background:#adf5df;color:#122725;padding:.55rem .9rem;border-radius:6px;border:0;cursor:pointer}.total{font-size:2.5rem;color:#abf4db}meter{width:100%;height:12px}li{margin:.7rem 0;overflow-wrap:anywhere}ul{padding:0;list-style:none}summary{cursor:pointer}</style>
-<main><a href="./">Mica video calculator</a><h1>Where did my Runway API credits go?</h1><p>See which models used the most credits during your reporting window. Open the JSON response from Runway’s organization usage API. The file stays in this tab.</p>
-<section><label>Runway usage JSON<input id="upload" type="file" accept=".json,application/json"></label><button id="sample">Try a fictional report</button><output id="status" role="status"></output></section><section id="report" hidden><small id="label"></small><strong class="total" id="total"></strong><h2>Spend by model</h2><ul id="models"></ul><details><summary>Daily credits (UTC)</summary><ul id="days"></ul></details></section>
-<details><summary>Which export works here?</summary><p>Use the raw JSON response from POST /v1/organization/usage. The report reads the daily model totals in results. Runway also returns optional tag breakdowns that can overlap. Adding those to the model totals would count some usage twice. Each import replaces the previous snapshot.</p><p>Runway reports API usage in UTC and updates it hourly. Use the originating query to check the full reporting window. The dates shown here are the returned rows. Web subscription balances use separate reporting.</p><a href="https://docs.dev.runwayml.com/usage/request-tags/">Runway’s usage reporting guide</a></details></main>
+<main><a href="./">Mica video calculator</a><h1>Where did my Runway API credits go?</h1><p>See how charges and refunds changed your credit spend across models. Open the JSON response from Runway’s organization usage API. The file stays in this tab.</p>
+<section><label>Runway usage JSON<input id="upload" type="file" accept=".json,application/json"></label><button id="sample">Try a fictional report</button><output id="status" role="status"></output></section><section id="report" hidden><small id="label"></small><strong class="total" id="total"></strong><h2>Net credits by model</h2><ul id="models"></ul><details><summary>Daily credits (UTC)</summary><ul id="days"></ul></details></section>
+<details><summary>Which export works here?</summary><p>Use the raw JSON response from POST /v1/organization/usage. The report reads the daily model totals in results. Runway also returns optional tag breakdowns that can overlap. Adding those to the model totals would count some usage twice. A negative model total means refunds exceeded charges in that window. Each bar shows the size of the movement relative to the largest model movement. Each import replaces the previous snapshot.</p><p>Runway reports API usage in UTC and updates it hourly. Use the originating query to check the full reporting window. The dates shown here are the returned rows. Web subscription balances use separate reporting.</p><a href="https://docs.dev.runwayml.com/usage/request-tags/">Runway’s usage reporting guide</a> · <a href="https://github.com/runwayml/sdk-python/blob/main/src/runwayml/types/organization_retrieve_usage_response.py">Official net-credit field definition</a></details></main>
 <script>
 const el=id=>document.getElementById(id);
 const format=n=>n.toLocaleString('en-US');
@@ -15,8 +15,10 @@ function summarize(data){
   if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==row.date)throw Error('Invalid UTC date.');
   let daily=0;const seen=new Set();
   for(const entry of row.usedCredits){
-   if(!entry||typeof entry.model!=='string'||!entry.model.trim()||!Number.isSafeInteger(entry.amount)||entry.amount<0||seen.has(entry.model))throw Error('Check daily model names and whole credit amounts.');
-   seen.add(entry.model);daily+=entry.amount;models.set(entry.model,(models.get(entry.model)||0)+entry.amount);
+   if(!entry||typeof entry.model!=='string'||!entry.model.trim()||!Number.isSafeInteger(entry.amount)||seen.has(entry.model))throw Error('Check daily model names and whole credit amounts.');
+   seen.add(entry.model);daily+=entry.amount;const cumulative=(models.get(entry.model)||0)+entry.amount;
+   if(!Number.isSafeInteger(daily)||!Number.isSafeInteger(cumulative))throw Error('Credit total exceeds the supported range.');
+   models.set(entry.model,cumulative);
   }
   days.set(row.date,daily);total+=daily;if(!Number.isSafeInteger(total))throw Error('Credit total exceeds the supported range.');
  }
@@ -24,10 +26,11 @@ function summarize(data){
 }
 function render(data,label){
  const {models,days,total}=summarize(data);
- el('label').textContent=label;el('total').textContent=format(total)+' credits';el('models').replaceChildren();el('days').replaceChildren();
- for(const [name,amount] of [...models].sort((a,b)=>b[1]-a[1])){
+ el('label').textContent=label+' · Net credits after refunds';el('total').textContent=format(total)+' credits';el('models').replaceChildren();el('days').replaceChildren();
+ const largest=[...models.values()].reduce((max,value)=>Math.max(max,Math.abs(value)),1);
+ for(const [name,amount] of [...models].sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))){
   const item=document.createElement('li'),bar=document.createElement('meter');
-  item.textContent=name+' · '+format(amount)+' credits · '+(total?100*amount/total:0).toFixed(1)+'%';bar.min=0;bar.max=total||1;bar.value=amount;bar.setAttribute('aria-hidden','true');item.append(bar);el('models').append(item);
+  item.textContent=name+' · '+format(Math.abs(amount))+(amount<0?' credits returned, net':amount>0?' credits spent, net':' net credits');bar.min=0;bar.max=largest;bar.value=Math.abs(amount);bar.setAttribute('aria-hidden','true');item.append(bar);el('models').append(item);
  }
  for(const [date,amount] of [...days].sort((a,b)=>a[0].localeCompare(b[0]))){const item=document.createElement('li');item.textContent=date+' · '+format(amount);el('days').append(item)}
  el('status').textContent=days.size+' reported UTC dates.';el('report').hidden=false;
