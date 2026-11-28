@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Runway API credit usage by model · Mica</title><meta name="description" content="Open a Runway API usage JSON export locally to see total credits, model shares and daily spend. No API key needed.">
+<style>*{box-sizing:border-box}body{margin:0;background:#0c2023;color:#edfaf5;font:16px/1.5 system-ui}main{max-width:780px;margin:3rem auto;padding:0 18px}h1{font-size:clamp(2rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.05em}a{color:#a6efdb}section,details{padding:1.3rem;margin:1.2rem 0;background:#173134;border-radius:14px}label,output,strong{display:block}input,button{font:inherit;max-width:100%;margin:.6rem 0}button{background:#adf5df;color:#122725;padding:.55rem .9rem;border-radius:6px;border:0;cursor:pointer}.total{font-size:2.5rem;color:#abf4db}meter{width:100%;height:12px}li{margin:.7rem 0;overflow-wrap:anywhere}ul{padding:0;list-style:none}summary{cursor:pointer}</style>
+<main><a href="./">Mica video calculator</a><h1>Where did my Runway API credits go?</h1><p>See which models used the most credits during your reporting window. Open the JSON response from Runway’s organization usage API. The file stays in this tab.</p>
+<section><label>Runway usage JSON<input id="upload" type="file" accept=".json,application/json"></label><button id="sample">Try a fictional report</button><output id="status" role="status"></output></section><section id="report" hidden><small id="label"></small><strong class="total" id="total"></strong><h2>Spend by model</h2><ul id="models"></ul><details><summary>Daily credits (UTC)</summary><ul id="days"></ul></details></section>
+<details><summary>Which export works here?</summary><p>Use the raw JSON response from POST /v1/organization/usage. The report reads the daily model totals in results. Runway also returns optional tag breakdowns that can overlap. Adding those to the model totals would count some usage twice. Each import replaces the previous snapshot.</p><p>Runway reports API usage in UTC and updates it hourly. Use the originating query to check the full reporting window. The dates shown here are the returned rows. Web subscription balances use separate reporting.</p><a href="https://docs.dev.runwayml.com/usage/request-tags/">Runway’s usage reporting guide</a></details></main>
+<script>
+const el=id=>document.getElementById(id);
+const format=n=>n.toLocaleString('en-US');
+function summarize(data){
+ if(!Array.isArray(data?.results))throw Error('Choose the API response containing a results array.');
+ const models=new Map(),days=new Map();let total=0;
+ for(const row of data.results){
+  if(!row||!/^\d{4}-\d{2}-\d{2}$/.test(row.date)||!Array.isArray(row.usedCredits)||days.has(row.date))throw Error('Expected one daily usage row per UTC date.');
+  const date=new Date(row.date+'T00:00:00Z');
+  if(!Number.isFinite(+date)||date.toISOString().slice(0,10)!==row.date)throw Error('Invalid UTC date.');
+  let daily=0;const seen=new Set();
+  for(const entry of row.usedCredits){
+   if(!entry||typeof entry.model!=='string'||!entry.model.trim()||!Number.isSafeInteger(entry.amount)||entry.amount<0||seen.has(entry.model))throw Error('Check daily model names and whole credit amounts.');
+   seen.add(entry.model);daily+=entry.amount;models.set(entry.model,(models.get(entry.model)||0)+entry.amount);
+  }
+  days.set(row.date,daily);total+=daily;if(!Number.isSafeInteger(total))throw Error('Credit total exceeds the supported range.');
+ }
+ return {models,days,total};
+}
+function render(data,label){
+ const {models,days,total}=summarize(data);
+ el('label').textContent=label;el('total').textContent=format(total)+' credits';el('models').replaceChildren();el('days').replaceChildren();
+ for(const [name,amount] of [...models].sort((a,b)=>b[1]-a[1])){
+  const item=document.createElement('li'),bar=document.createElement('meter');
+  item.textContent=name+' · '+format(amount)+' credits · '+(total?100*amount/total:0).toFixed(1)+'%';bar.min=0;bar.max=total||1;bar.value=amount;bar.setAttribute('aria-hidden','true');item.append(bar);el('models').append(item);
+ }
+ for(const [date,amount] of [...days].sort((a,b)=>a[0].localeCompare(b[0]))){const item=document.createElement('li');item.textContent=date+' · '+format(amount);el('days').append(item)}
+ el('status').textContent=days.size+' reported UTC dates.';el('report').hidden=false;
+}
+el('sample').onclick=()=>render({results:[{date:'2026-11-01',usedCredits:[{model:'gen4_turbo',amount:120},{model:'gen4.5',amount:72}]},{date:'2026-11-02',usedCredits:[{model:'gen4_turbo',amount:30}]}]},'Fictional example');
+el('upload').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>10000000)throw Error('Choose a file smaller than 10 MB.');render(JSON.parse(await file.text()),file.name)}
+ catch(error){el('report').hidden=true;el('status').textContent=error.message}
+ finally{e.target.value=''}
+};
+</script></html>
