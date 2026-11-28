@@ -12,6 +12,10 @@ Prices use [Runway’s standard API pricing](https://docs.dev.runwayml.com/guide
 
 [Open the live calculator](https://chloehungdev.github.io/mica-video-cost-calculator/).
 
+## Where did my Runway API credits go?
+
+[Open the usage report](https://chloehungdev.github.io/mica-video-cost-calculator/runway-usage.html) and load a Runway organization usage JSON response. It ranks models by credits and shows the daily totals. The example works without a file or an API key. Reporting is based on the daily model rows. Optional tag groupings can overlap, so they are excluded from the sum. [Runway reporting documentation](https://docs.dev.runwayml.com/usage/request-tags/).
+
 ## What if a rejected video take gets refunded?
 
 Try these two fictional receipts in the [free take ledger](https://mica-agent-lab.publicantelope5.chatgpt.site/tools/video-take-ledger/). The [offline download](https://github.com/chloehungdev/mica-video-cost-calculator/archive/refs/heads/main.zip) includes both files in the **examples** folder.
