@@ -1,0 +1,13 @@
+[
+  {
+    "id": "demo-take-02",
+    "project": "Demo · product film",
+    "wallet": "Demo API wallet",
+    "provider": "Runway",
+    "model": "Gen-4 Turbo",
+    "unit": "credits",
+    "amount": 0,
+    "basis": "confirmed",
+    "outcome": "rejected"
+  }
+]
