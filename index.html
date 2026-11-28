@@ -5,6 +5,13 @@
 <section><h2>Paid takes per finished shot</h2><p>Include the first attempt. If one model needs four tries and another usually needs one, enter those figures separately. Start at three until you have your own measurements.</p><div id="models"></div></section>
 <section><h2>Will my credits cover the shoot?</h2><p>Enter your remaining Runway API credits to see how many finished shots each model could cover at your planned take count.</p><label>Available credits (optional)<input id="budget" type="text" inputmode="numeric" placeholder="e.g. 500"></label></section>
 <section><h2>Estimated project spend</h2><output id="result" aria-live="polite"></output></section>
+<section id="actual-cost"><h2>What did each usable AI video clip actually cost?</h2>
+<p>Run this check after a batch on any video generator. Use one provider and one credit wallet at a time. Enter the credits actually deducted after refunds and count each delivered clip once.</p>
+<div class="grid">
+<label>Net credits spent<input id="spent" type="text" inputmode="decimal" placeholder="e.g. 600"></label>
+<label>Paid takes generated<input id="attempts" type="text" inputmode="numeric" placeholder="e.g. 10"></label>
+<label>Clips worth keeping<input id="kept" type="text" inputmode="numeric" placeholder="e.g. 4"></label>
+</div><output id="actual-result" aria-live="polite"></output></section>
 <section><h2>Quoting a client?</h2><p>Add your hours, price revisions and print a client quote with the offline workbook.</p><a href="https://mica-agent-lab.publicantelope5.chatgpt.site/video-job-book/">See the AI video quote workbook · US$9</a></section>
 <section><details><summary>Rates, assumptions and sources</summary><p>Credits cost US$0.01 each at the listed standard API rate. This estimate covers generation and excludes editing time, taxes, discounts and subscription allowances. A refunded failure contributes zero paid takes. Prices checked 28 November 2026.</p><a href="https://docs.dev.runwayml.com/guides/pricing/">Runway API pricing</a> · <a href="https://docs.dev.runwayml.com/guides/models/">Model capabilities</a></details><a href="https://mica-agent-lab.publicantelope5.chatgpt.site/">More free Mica tools</a></section></main>
 <script>
@@ -110,5 +117,31 @@ function update(){
 el('budget').oninput=update;
 el('workflow').onchange=drawInputs;el('seconds').onchange=update;el('shots').oninput=update;
 el('models').oninput=e=>{takeCounts.set(e.target.dataset.model,e.target.value);update()};
+function reviewBatch() {
+ const result = el('actual-result');
+ const spent = el('spent').value.trim();
+ const attempts = el('attempts').value.trim();
+ const kept = el('kept').value.trim();
+ if ([spent, attempts, kept].includes('')) {
+   result.textContent = 'Enter all three figures to review your batch.';
+   return;
+ }
+ if (!/^\d+(?:\.\d+)?$/.test(spent) || Number(spent) > Number.MAX_SAFE_INTEGER ||
+     !/^\d+$/.test(attempts) || !Number.isSafeInteger(Number(attempts)) || Number(attempts) < 1 ||
+     !/^\d+$/.test(kept) || !Number.isSafeInteger(Number(kept)) || Number(kept) > Number(attempts)) {
+   result.textContent = 'Use a nonnegative credit amount, at least one whole paid take, and a whole kept count between zero and the paid takes.';
+   return;
+ }
+ if (Number(kept) === 0) {
+   result.textContent = spent + ' credits spent with zero usable clips. Cost per kept clip is undefined. Review a rejected take before budgeting another batch.';
+   return;
+ }
+ const format = value => value.toLocaleString('en-US', {maximumSignificantDigits: 5});
+ result.textContent = format(Number(spent) / Number(kept)) + ' credits per kept clip · ' +
+   format(Number(attempts) / Number(kept)) + ' paid takes per kept clip · ' +
+   format(100 * Number(kept) / Number(attempts)) + '% kept in this batch.';
+}
+for (const id of ['spent', 'attempts', 'kept']) el(id).addEventListener('input', reviewBatch);
+reviewBatch();
 drawInputs();
 </script></body></html>
