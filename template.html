@@ -86,5 +86,9 @@ function reviewBatch() {
 }
 for (const id of ['spent', 'attempts', 'kept']) el(id).addEventListener('input', reviewBatch);
 reviewBatch();
+if (new URLSearchParams(location.search).get('example') === 'retakes') {
+  takeCounts.set('Gen-4 Turbo', '4');
+  takeCounts.set('Gen-4.5', '1');
+}
 drawInputs();
 </script></body></html>
