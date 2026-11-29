@@ -1,0 +1,77 @@
+{
+  "description": "Synthetic planning fixture. No real jobs, actual provider-generated records or live prices. Caps are per attempt.",
+  "shots": [
+    {
+      "id": "portrait-pass",
+      "expected": {
+        "aspect": "9:16",
+        "cap": {
+          "value": "40",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "9:16",
+        "quote": {
+          "value": "35",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": "Synthetic quote A"
+      }
+    },
+    {
+      "id": "landscape-mismatch",
+      "expected": {
+        "aspect": "9:16",
+        "cap": {
+          "value": "40",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "16:9",
+        "quote": {
+          "value": "35",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": "Synthetic quote B"
+      }
+    },
+    {
+      "id": "over-cap",
+      "expected": {
+        "aspect": "9:16",
+        "cap": {
+          "value": "40",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "9:16",
+        "quote": {
+          "value": "40.001",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": "Synthetic quote C"
+      }
+    },
+    {
+      "id": "no-quote-evidence",
+      "expected": {
+        "aspect": "9:16",
+        "cap": {
+          "value": "40",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "9:16",
+        "quote": {
+          "value": "35",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": ""
+      }
+    }
+  ]
+}

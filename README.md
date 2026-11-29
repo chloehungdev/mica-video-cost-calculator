@@ -66,3 +66,7 @@ With $129.60 in costs, a 25% margin requires $172.80 in fees. A $116.27 quote pl
 ## Development
 
 Edit the assumptions in video.mjs or the interface in template.html, then run `node build.mjs` to regenerate the standalone page. Run `node --test *.test.mjs` to verify the examples. No installation step is required.
+
+## Check a shot before submission
+
+The experimental, free [shot preflight CLI](preflight/) runs offline with Node.js. Feed it an approved aspect ratio, per-take credit limit, wallet name and quoted request. An adapter can use its exit code to block a mismatched shot before submitting it. The example works without an API key.
