@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 250" role="img" aria-labelledby="title desc">
+<title id="title">Seedance cost per kept shot</title><desc id="desc">One six-second Standard take costs $1.80. Two six-second Fast takes cost $2.88. Fictional take counts at Runway Dev 720p prices.</desc>
+<rect width="800" height="250" rx="18" fill="#12312e"/>
+<g font-family="system-ui, sans-serif" fill="#f6f3e8">
+<text x="36" y="40" font-size="16" letter-spacing="2">MICA  /  COST PER KEPT SHOT</text>
+<text x="36" y="86" font-size="30" font-weight="700">One approved six-second shot</text>
+<text x="36" y="135" font-size="21">Standard · 1 take</text><rect x="260" y="115" width="225" height="22" rx="4" fill="#90e9c9"/><text x="505" y="135" font-size="22">$1.80</text>
+<text x="36" y="182" font-size="21">Fast · 2 takes</text><rect x="260" y="162" width="360" height="22" rx="4" fill="#f7c77f"/><text x="640" y="182" font-size="22">$2.88</text>
+<text x="36" y="222" fill="#c5d6ca" font-size="15">Seedance 2.0 · Runway Dev · 720p · illustrative paid take counts · USD</text></g></svg>
