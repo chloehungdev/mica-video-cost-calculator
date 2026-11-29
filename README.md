@@ -1,5 +1,19 @@
 # Mica · AI video cost per usable shot
 
+[**Open the interactive video cost comparison →**](https://chloehungdev.github.io/mica-video-cost-calculator/)
+
+**How much should I budget for one clip my client actually keeps?** Choose your input, clip length and audio needs. Compare eligible routes in dollars, then change the paid takes per finished shot to match your own production experience.
+
+![Seedance 2.0 at 720p on Runway Dev. One six-second Standard take costs $1.80. Two Fast takes cost $2.88.](assets/seedance-retakes.svg)
+
+### [Reproduce the Seedance example](https://chloehungdev.github.io/mica-video-cost-calculator/?example=seedance#compare)
+
+Use one finished six-second shot at 720p. On Runway Dev, Seedance 2.0 Standard uses 30 credits per second and Fast uses 24. At $0.01 per API credit, one Standard take costs **$1.80** and one Fast take costs **$1.44**. If you pay for a second Fast take, the total becomes **$2.88**. These take counts are fictional. They illustrate the budget impact of retries and make no prediction about model quality. [Runway API rate card](https://docs.dev.runwayml.com/guides/pricing/)
+
+**How to read the comparisons.** A route is a model purchased through a particular provider at the stated settings. Wallets, rate units and available durations can differ. Use the linked provider source for the underlying price. Enter the results of a real generation batch below the planner to measure your own cost per kept clip.
+
+### Another worked example
+
 **When does the cheaper video model cost more?** Say you need four usable six-second shots. On the example Runway API rates, here is what happens if the cheaper model needs more takes.
 
 | Model | Cost of one 6s take | Paid takes per finished shot | Whole project |

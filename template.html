@@ -1,6 +1,41 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI video cost per usable shot · Mica</title><meta name="description" content="Calculate how many AI video shots your remaining Runway API credits can cover. Change the number of paid takes for each model to find the true cost per kept shot."><style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5ed;color:#133833;font:16px/1.5 system-ui,sans-serif}main{width:min(100% - 32px,940px);margin:32px auto}header{padding:clamp(24px,5vw,50px);background:#103c37;color:#fff;border-radius:18px}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.055em;line-height:1.05;margin:.25em 0}h2{letter-spacing:-.035em;margin:0;font-size:1.5rem}header p,section p{max-width:70ch}section{background:white;border:1px solid #c8d5ca;border-radius:14px;padding:clamp(16px,3vw,28px);margin:16px 0}.grid,#models{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}label{display:grid;align-content:start;gap:4px;font-weight:600}input,select{width:100%;min-width:0;font:inherit;padding:9px;border-radius:5px;border:1px solid #738a80;background:#fff;color:inherit}.row{display:block;border-top:1px solid #cedbd1;padding:14px 0}.meter{display:block;height:7px;background:#197767;border-radius:8px;margin:6px 0}a{color:#005e50}small{display:block}output{display:block}details{margin:12px 0}summary{cursor:pointer}input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d27600;outline-offset:2px}</style></head><body><main>
-<header><small>MICA / FREE STUDIO TOOL</small><h1>Cost per usable shot</h1><p>A cheaper generation can become a more expensive deliverable. Compare models using the takes you actually pay for.</p></header>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI video cost calculator for Seedance, Kling, Veo and Runway · Mica</title>
+<meta name="description" content="Compare AI video API costs for the same shoot. Adjust clip length, audio and paid takes, see cost per kept shot, and inspect each provider's pricing source.">
+<link rel="canonical" href="https://chloehungdev.github.io/mica-video-cost-calculator/">
+<style>
+:root{color-scheme:light;--paper:#f4f5ef;--sheet:#fff;--ink:#142d2c;--muted:#536763;--line:#cbd5cb;--night:#102d2c;--sea:#076a60;--lime:#d6f67a;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:1rem}
+*{box-sizing:border-box}body{margin:0}main,nav{width:min(1120px,calc(100% - clamp(24px,6vw,88px)));margin:auto}a{color:#0a6157;text-underline-offset:.2em;text-decoration-thickness:.08em}button,input,select{font:inherit;color:inherit}button,summary{cursor:pointer}button{touch-action:manipulation}a:hover{text-decoration-thickness:.14em}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b2590b;outline-offset:3px}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:64px;border-bottom:1px solid var(--line);gap:12px}.brand{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;text-decoration:none;color:var(--ink);font-size:1.25rem;letter-spacing:-.05em}.mark{width:22px;height:22px;background:var(--sea);clip-path:polygon(0 20%,38% 42%,38% 0,100% 32%,100% 73%,55% 100%,0 70%)}.nav-links{display:flex;gap:clamp(12px,3vw,30px);font-size:.85rem;font-weight:650}.nav-links a{color:var(--ink)}
+header{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(255px,.65fr);align-items:center;gap:clamp(24px,6vw,84px);padding:clamp(28px,5vw,68px) 0 clamp(24px,4vw,52px)}h1,h2,h3,p{margin:0}h1{font-size:clamp(2.7rem,6.1vw,5.1rem);letter-spacing:-.07em;line-height:.98;max-width:12ch;text-wrap:balance}header p{max-width:55ch;margin-top:16px;color:var(--muted);font-size:clamp(1rem,1.55vw,1.19rem)}h2{font-size:clamp(1.35rem,2.7vw,2rem);line-height:1.12;letter-spacing:-.045em}h3{font-size:1.05rem;line-height:1.25;letter-spacing:-.02em}.example-link{display:inline-block;margin-top:12px;font-weight:650}.hero-stat{border-left:3px solid var(--sea);padding:5px 0 5px clamp(16px,3vw,36px)}.caption,.hero-stat strong,.money,.range{font-family:var(--mono);font-variant-numeric:tabular-nums}.caption{font-size:.75rem;letter-spacing:.035em;font-weight:650}.hero-stat strong{display:block;font-size:clamp(1.4rem,3.2vw,2.4rem);letter-spacing:-.075em;line-height:1.4}.muted,.hint{color:var(--muted);font-size:.88rem}.hero-stat small{display:block}
+section,.studio{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3vw,30px);margin:16px 0}section>p{margin:.65rem 0 1rem;max-width:75ch}section>details{margin:0 0 .85rem}label{display:grid;align-content:start;gap:6px;font-size:.9rem;font-weight:650}input,select{width:100%;min-width:0;min-height:44px;border:1px solid #90a39d;border-radius:6px;background:white;padding:9px 10px}input[type=number]{font-variant-numeric:tabular-nums}.grid,#models{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}output,small{display:block}summary{font-weight:650}details{margin:12px 0}.row{display:block;border-top:1px solid var(--line);padding:14px 0}.row p{margin:.55rem 0}.meter{display:block;height:7px;background:#147567;border-radius:8px;margin:6px 0}
+.studio{padding:0;margin:0 0 18px;overflow:clip}.setup{padding:clamp(16px,3vw,30px)}.controls{margin-top:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.controls label:first-child{grid-column:span 1}.example-only{display:flex;align-items:center;gap:9px;margin:14px 0}.example-only[hidden]{display:none}.example-only input{width:20px;min-height:20px;accent-color:var(--sea)}.setup-note{margin:10px 0 0}.comparison{color:#f6f9ee;background:var(--night);padding:clamp(18px,3vw,32px)}.chart-top{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}.chart-top .hint{color:#c0d0ca;margin:.4rem 0 0}.chart-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.chart-controls label{font:600 .75rem/1.35 system-ui,sans-serif;color:#d6e5de}.chart-controls select{font-size:.88rem;background:#193e39;color:#fff;border-color:#75908a;min-height:40px;padding:6px;max-width:100%}.chart-list{list-style:none;padding:0;margin:18px 0 0}.route{border-top:1px solid #46605c;padding:14px 0;display:grid;grid-template-columns:minmax(135px,1fr) minmax(95px,1.1fr) minmax(95px,auto);align-items:center;gap:6px 16px}.route b{font-size:1rem}.route small{color:#c5d7ce;font-size:.78rem}.route-name{min-width:0}.bar{height:10px;background:#2d4945;overflow:hidden;border-radius:2px}.bar i{display:flex;height:100%;background:#7bcab2}.bar i::after{content:"";width:var(--retry-share,0%);margin-left:auto;background:repeating-linear-gradient(120deg,#2a6256 0 3px,#a6d9b7 3px 6px)}.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.77rem;color:#d8e4dc}.legend[hidden]{display:none}.legend span{display:inline-flex;gap:6px;align-items:center}.legend span::before{content:"";width:20px;height:8px;background:#7bcab2}.legend span:last-child::before{background:repeating-linear-gradient(120deg,#2a6256 0 3px,#a6d9b7 3px 6px)}.route:first-child .bar i{background:var(--lime)}.money{text-align:right;font-weight:700;color:#fff;white-space:nowrap}.source-panel{grid-column:1/-1;margin:0;color:#d4e0dc;font-size:.8rem}.source-panel summary{width:fit-content;color:#c4d4cb;min-height:24px;line-height:24px;font-weight:500}.source-panel p{max-width:80ch;margin:6px 0}.source-panel a,.comparison a{color:#d5f5a3}.comparison :focus-visible{outline-color:var(--lime)}.chart-note{color:#c5d7ce;font-size:.85rem;max-width:80ch;margin:.8rem 0 0}.more{border:1px solid #89a99b;background:transparent;color:#fff;font-weight:650;border-radius:7px;padding:8px 14px;min-height:42px}.more[hidden]{display:none}.comparison [role=status]{margin-top:9px}.override{padding:0;margin:14px 0 0}.override .grid{max-width:650px;align-items:end;margin-top:10px}.error{color:#fff0bf}.tools-heading{margin:40px 0 12px}.tools-heading p{color:var(--muted);margin:.45rem 0}.legacy-title{scroll-margin-top:1rem}main{padding-bottom:2rem}
+@media(max-width:760px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}header{grid-template-columns:1.25fr .75fr}.chart-controls{align-self:start}}
+@media(max-width:550px){header{display:block}.hero-stat{margin-top:18px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:first-child{grid-column:1/-1}.route{grid-template-columns:minmax(0,1fr) auto;gap:4px}.route-name{grid-column:1}.bar{grid-column:1/-1;grid-row:2;height:7px;margin-top:5px}.money{grid-column:2;grid-row:1}.source-panel{grid-row:3}.nav-links{font-size:.78rem}.chart-controls{display:grid;width:100%;grid-template-columns:1fr 1fr}.chart-top{align-items:start;display:grid}.comparison{padding:16px}.hero-stat strong{font-size:1.6rem}.setup{padding:16px}}
+@media(prefers-reduced-motion:no-preference){.bar i{animation:grow .22s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(.96)}to{transform:scaleX(1)}}}
+</style></head><body>
+<nav aria-label="Calculator navigation"><a class="brand" href="https://mica-agent-lab.publicantelope5.chatgpt.site/"><span class="mark" aria-hidden="true"></span>Mica</a><div class="nav-links"><a href="#compare">Compare rates</a><a href="#wallet">Credit planner</a></div></nav>
+<main>
+<header><div><h1>AI video cost per usable shot</h1><p>Price the same shoot on Seedance, Kling, Veo and Runway. Count the takes you discard as well as the clips you deliver.</p><a class="example-link" href="?example=seedance#compare">Try the Seedance retake example →</a></div><div class="hero-stat"><span class="caption">Estimated project range · USD</span><strong id="quote-range">—</strong><small id="quote-basis" class="muted">Set your shoot to see eligible API routes.</small></div></header>
+<div id="compare" class="studio">
+<div class="setup"><h2>Set up your shoot</h2><div class="controls">
+<label>Starting material<select id="route-workflow"><option value="image">Starting image</option><option value="text">Text prompt</option></select></label>
+<label>Sound<select id="route-audio"><option value="off">Silent output</option><option value="on">Native audio</option></select></label>
+<label>Clip length<select id="route-seconds"><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6" selected>6 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></label>
+<label>Finished shots<input id="route-shots" type="number" step="1" min="1" max="100000" value="4"></label>
+<label>Paid takes per shot<input id="route-takes" type="number" step="1" min="1" max="1001" value="3"></label></div>
+<label class="example-only" id="seedance-example" hidden><input type="checkbox" id="seedance-only" checked> Compare Seedance 2 Standard and Fast on Runway</label><p class="hint setup-note">Count the first take in your total. Use your own acceptance rate when one model needs more retries.</p>
+<details class="override"><summary>Adjust takes for one model</summary><div class="grid"><label>Model and provider<select id="override-route"></select></label><label>Paid takes per shot<input id="override-takes" type="number" min="1" max="1001" step="1" placeholder="Use shoot default"></label></div><p class="hint">Clear the field to use the shoot default again.</p></details></div>
+<div class="comparison" aria-labelledby="chart-heading"><div class="chart-top"><div><h2 id="chart-heading">Compare generation costs</h2><p class="hint">1280 × 720 · matching image aspect · no reference video.</p></div><div class="chart-controls">
+<label>Show provider<select id="route-provider"><option value="">All providers</option></select></label>
+<label>Chart metric<select id="route-metric"><option value="total">Whole project</option><option value="perShot">Per usable shot</option><option value="perTake">One paid take</option></select></label>
+</div></div><p id="route-status" class="chart-note" role="status"></p><div class="legend" id="route-legend"><span>First takes</span><span>Paid retakes</span></div><ol class="chart-list" id="route-list"></ol><button type="button" class="more" id="route-more" hidden></button><p class="chart-note">Rates checked 29 Nov 2026. Estimates cover generation at the listed API rates. Web-app credits, taxes, discounts and editing are outside the quote. Open pricing details for the rate and its source. Visual quality and queue times need a test shot.</p></div>
+</div>
+<noscript><p>The calculator requires JavaScript. Read the published prices directly at <a href="https://docs.dev.runwayml.com/guides/pricing/">Runway</a> and <a href="https://fal.ai/pricing">fal</a>.</p></noscript>
+<div id="wallet" class="tools-heading"><h2>Runway credit planner</h2><p>Have a Runway API balance? Compare what that wallet alone can fund on the four routes below.</p></div>
 <section><h2>Plan the shoot</h2><p>Prices are USD estimates for the Runway API. Use your planned clip length and count each finished shot once.</p><div class="grid"><label>Starting point<select id="workflow"></select></label><label>Seconds billed per take<select id="seconds"><option>4</option><option selected>6</option><option>8</option></select></label><label>Finished shots<input id="shots" type="number" min="1" max="100000" value="4"></label></div></section>
 <section><h2>Paid takes per finished shot</h2><p>Include the first attempt. If one model needs four tries and another usually needs one, enter those figures separately. Start at three until you have your own measurements.</p><div id="models"></div></section>
 <section><h2>Will my credits cover the shoot?</h2><p>Enter your remaining Runway API credits to see how many finished shots each model could cover at your planned take count.</p><label>Available credits (optional)<input id="budget" type="text" inputmode="numeric" placeholder="e.g. 500"></label></section>
@@ -91,4 +126,111 @@ if (new URLSearchParams(location.search).get('example') === 'retakes') {
   takeCounts.set('Gen-4.5', '1');
 }
 drawInputs();
+const routeOverrides = Object.create(null);
+let showAllRoutes = false;
+const createText = (tag, text, className) => {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (className) item.className = className;
+  return item;
+};
+const displayMoney = n => n.toLocaleString('en-US', {style:'currency', currency:'USD', minimumFractionDigits:2, maximumFractionDigits:n > 0 && n < 0.01 ? 4 : 2});
+const routeOptions = el('override-route');
+const lengths = [...new Set(videoCatalog.flatMap(route=>route.durations))].sort((a,b)=>a-b);
+el('route-seconds').replaceChildren(...lengths.map(n=>new Option(n+' seconds',String(n),n===6,n===6)));
+for (const provider of new Set(videoCatalog.map(route => route.provider))) {
+  el('route-provider').add(new Option(provider,provider));
+}
+for (const route of videoCatalog) {
+  routeOptions.add(new Option(route.label+' · '+route.provider,route.id));
+}
+const routeQuery = new URLSearchParams(location.search);
+if (routeQuery.get('example')==='seedance') {
+  el('route-provider').value='Runway API';
+  el('route-seconds').value='6';
+  el('route-shots').value='1';
+  el('route-takes').value='1';
+  routeOverrides['rw-seedance2-fast']='2';
+  routeOptions.value='rw-seedance2-fast';el('override-takes').value='2';
+  el('seedance-example').hidden=false;
+  showAllRoutes=true;
+}
+const routeParams = () => ({
+  workflow:el('route-workflow').value,
+  audio:el('route-audio').value==='on',
+  seconds:el('route-seconds').value,
+  shots:el('route-shots').value,
+  takes:el('route-takes').value,
+  takesById:routeOverrides
+});
+function renderRoutes(){
+  const list=el('route-list'),status=el('route-status'),more=el('route-more');
+  list.replaceChildren();more.hidden=true;el('route-legend').hidden=true;status.classList.remove('error');
+  el('quote-range').textContent='—';
+  el('quote-basis').textContent='Set your shoot to see eligible API routes.';
+  try{
+    const params=routeParams();
+    const allRows=quoteVideoRoutes(params);
+    const pairOnly=!el('seedance-example').hidden && el('seedance-only').checked;
+    const rows=allRows.filter(row=>(!el('route-provider').value||row.provider===el('route-provider').value) && (!pairOnly||['rw-seedance2','rw-seedance2-fast'].includes(row.id)));
+    const enabledIds=new Set(rows.map(row=>row.id));
+    for(const option of routeOptions.options) option.disabled=!enabledIds.has(option.value);
+    if(!enabledIds.has(routeOptions.value) && rows.length)routeOptions.value=rows[0].id;
+    el('override-takes').disabled=routeOptions.disabled=!rows.length;
+    if(document.activeElement!==el('override-takes'))el('override-takes').value=routeOverrides[routeOptions.value]??'';
+    if(!rows.length){
+      status.textContent='No verified route matches this combination. Try another clip length, sound setting or provider.';
+      return;
+    }
+    const metric=el('route-metric').value;
+    rows.sort((a,b)=>a[metric]-b[metric]);
+    el('route-legend').hidden=metric==='perTake';
+    const projectValues=rows.map(row=>row.total);
+    const minCost=Math.min(...projectValues),maxCost=Math.max(...projectValues);
+    el('quote-range').textContent=minCost===maxCost?displayMoney(minCost):displayMoney(minCost)+' – '+displayMoney(maxCost);
+    el('quote-basis').textContent=params.shots+' finished '+(Number(params.shots)===1?'shot':'shots')+' · '+params.seconds+'s per take · '+rows.length+' eligible '+(rows.length===1?'route':'routes');
+    const visibleRows=showAllRoutes?rows:rows.slice(0,6);
+    status.textContent=rows.length+' eligible '+(rows.length===1?'route':'routes')+' · '+el('route-metric').selectedOptions[0].textContent+' in USD';
+    const max=rows[rows.length-1][metric];
+    for(const row of visibleRows){
+      const li=document.createElement('li');li.className='route';
+      const name=document.createElement('div');name.className='route-name';
+      name.append(createText('b',row.label),createText('small',[row.provider,row.resolution,row.takes+' paid '+(row.takes===1?'take':'takes')+' / shot'].filter(Boolean).join(' · ')));
+      const track=document.createElement('div');track.className='bar';track.setAttribute('aria-hidden','true');
+      const bar=document.createElement('i');bar.style.width=(row[metric]/max*100)+'%';
+      if(metric!=='perTake')bar.style.setProperty('--retry-share',(100*(row.takes-1)/row.takes)+'%');
+      track.append(bar);
+      const amount=createText('span',(row.approximate?'≈ ':'')+displayMoney(row[metric]),'money');
+      const details=document.createElement('details');details.className='source-panel';
+      const summary=createText('summary','Pricing details');summary.setAttribute('aria-label','Pricing details for '+row.label+' on '+row.provider);
+      const rate='$'+Number(row.rate).toLocaleString('en-US',{maximumFractionDigits:6})+' per second';
+      const cost=[rate,displayMoney(row.perTake)+' per paid take',displayMoney(row.perShot)+' per usable shot'];
+      if(row.takes>1)cost.push(displayMoney(row.total-row.perTake*Number(params.shots))+' of project spend on retakes');
+      if(row.credits!=null)cost.push(Number(row.credits).toLocaleString('en-US',{maximumFractionDigits:3})+' Runway API credits for this project');
+      details.append(summary,createText('p',cost.join(' · ')),createText('p',row.detail));
+      const source=createText('a',row.source||'Provider pricing');source.href=row.url;
+      details.append(source);
+      li.append(name,track,amount,details);list.append(li);
+    }
+    if(rows.length>6){
+      more.hidden=false;
+      more.textContent=showAllRoutes?'Show first 6 routes':'Show all '+rows.length+' routes';
+      more.setAttribute('aria-expanded',String(showAllRoutes));
+      more.setAttribute('aria-controls','route-list');
+    }
+  }catch(error){
+    status.classList.add('error');status.textContent=error.message;
+  }
+}
+el('route-provider').addEventListener('change',()=>{el('seedance-only').checked=false});
+for(const id of ['route-workflow','route-audio','route-seconds','route-provider','route-metric','seedance-only'])el(id).addEventListener('change',renderRoutes);
+for(const id of ['route-shots','route-takes'])el(id).addEventListener('input',renderRoutes);
+routeOptions.addEventListener('change',()=>{el('override-takes').value=routeOverrides[routeOptions.value]??''});
+el('override-takes').addEventListener('input',()=>{
+  const value=el('override-takes').value;
+  if(value==='')delete routeOverrides[routeOptions.value];else routeOverrides[routeOptions.value]=value;
+  renderRoutes();
+});
+el('route-more').addEventListener('click',()=>{showAllRoutes=!showAllRoutes;renderRoutes()});
+renderRoutes();
 </script></body></html>
