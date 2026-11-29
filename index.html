@@ -58,7 +58,7 @@ section,.studio{background:var(--sheet);border:1px solid var(--line);border-radi
 </div>
 <div class="sub-summary" aria-live="polite" aria-atomic="true"><span class="caption" id="sub-kind">Usable clips from this balance</span><div class="sub-count" id="sub-count">—</div><p id="sub-status"></p><div id="sub-breakdown" hidden><div class="sub-meter" aria-hidden="true"><span id="sub-first-bar"></span><span id="sub-retry-bar"></span></div><div class="legend" aria-hidden="true"><span>First takes</span><span>Retakes</span><span>Left over</span></div><p id="sub-allocation"></p><hr class="sub-divider"><p id="sub-contrast"></p></div></div>
 </div>
-<div class="sub-proof"><p class="hint">Worked example · Runway Standard starts with 625 credits. A five-second Gen-4 Turbo take costs 25. With one paid retake per keeper, you can plan 12 usable clips and leave 25 credits.</p><details open><summary>What “unlimited” means on this plan</summary><p id="sub-terms"></p><p class="hint" id="sub-sources"></p></details></div>
+<div class="sub-proof"><details><summary>How visits from shared links are counted</summary><p>For the X and Reddit examples, Mica counts page loads, edits that produce a result, and clicks on the workbook. A shared source label can accompany an order. Counts use no visitor ID. Your inputs and the referring page address stay in your browser. Global Privacy Control and Do Not Track turn off these counts.</p></details><p class="hint">Worked example · Runway Standard starts with 625 credits. A five-second Gen-4 Turbo take costs 25. With one paid retake per keeper, you can plan 12 usable clips and leave 25 credits.</p><details open><summary>What “unlimited” means on this plan</summary><p id="sub-terms"></p><p class="hint" id="sub-sources"></p></details></div>
 </section>
 <div id="wallet" class="tools-heading"><h2>Runway API credit planner</h2><p>Have a Runway API balance? Compare what that wallet alone can fund on the four routes below.</p></div>
 <section><h2>Plan the shoot</h2><p>Prices are USD estimates for the Runway API. Use your planned clip length and count each finished shot once.</p><div class="grid"><label>Starting point<select id="workflow"></select></label><label>Seconds billed per take<select id="seconds"><option>4</option><option selected>6</option><option>8</option></select></label><label>Finished shots<input id="shots" type="number" min="1" max="100000" value="4"></label></div></section>
@@ -583,10 +583,18 @@ subSelectProvider();
 // Count intentional campaign interactions once per loaded page. No visitor identifier or planner inputs.
 (function measureSubscriptionCampaign(){
   if(location.origin!=='https://chloehungdev.github.io')return;
-  const query=new URLSearchParams(location.search);
-  const source=query.get('utm_source');
-  if(!['x','reddit'].includes(source)||query.get('utm_campaign')!=='subscription-credits')return;
   if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;
+  function subscriptionSource(){
+    const query=new URLSearchParams(location.search);
+    if(query.get('utm_campaign')==='subscription-credits' && ['x','reddit'].includes(query.get('utm_source')))return query.get('utm_source');
+    if(location.search || location.hash!=='#subscriptions' || !document.referrer)return null;
+    try{
+      const referringOrigin=new URL(document.referrer).origin;
+      return ['https://reddit.com','https://www.reddit.com','https://old.reddit.com','https://new.reddit.com','https://np.reddit.com','https://out.reddit.com'].includes(referringOrigin)?'reddit_organic':null;
+    }catch{return null;}
+  }
+  const source=subscriptionSource();
+  if(!source)return;
   const counted=new Set();
   function count(event){
     if(counted.has(event))return;
