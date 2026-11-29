@@ -1,0 +1,41 @@
+{
+  "description": "Observed Higgsfield web quotes from 29 Nov 2026. Each shot tests an alternative five-second Seedance 2.5 configuration against the illustrative per-attempt ceiling for eight ads, four kept shots per ad and three paid takes per shot. The two shots are alternatives.",
+  "shots": [
+    {
+      "id": "seedance-720p",
+      "expected": {
+        "aspect": "16:9",
+        "cap": {
+          "value": "31.25",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "16:9",
+        "quote": {
+          "value": "35",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": "Higgsfield web Generate, 2026-11-29. Seedance 2.5, 5 s, 16:9, 720p, high bitrate and default sound on, text only. https://higgsfield.ai/ai/video?model=seedance_2_5"
+      }
+    },
+    {
+      "id": "seedance-1080p",
+      "expected": {
+        "aspect": "16:9",
+        "cap": {
+          "value": "31.25",
+          "unit": "higgsfield-web:credits"
+        }
+      },
+      "actual": {
+        "aspect": "16:9",
+        "quote": {
+          "value": "80",
+          "unit": "higgsfield-web:credits"
+        },
+        "quoteSource": "Higgsfield web Generate, 2026-11-29. Seedance 2.5, 5 s, 16:9, 1080p, high bitrate and default sound on, text only. https://higgsfield.ai/ai/video?model=seedance_2_5"
+      }
+    }
+  ]
+}
