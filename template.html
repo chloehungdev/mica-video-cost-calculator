@@ -235,6 +235,7 @@ function renderRoutes(){
       details.append(summary,createText('p',cost.join(' · ')),createText('p',row.detail));
       const source=createText('a',row.source||'Provider pricing');source.href=row.url;
       details.append(source);
+      if(row.capabilitiesUrl){const settings=createText('a','Supported request settings');settings.href=row.capabilitiesUrl;details.append(document.createTextNode(' · '),settings);}
       li.append(name,track,amount,details);list.append(li);
     }
     if(rows.length>6){
@@ -284,7 +285,7 @@ function subSetRate(){
   sub('confirm').checked=false;
   if(model){
     const duration=Number(sub('seconds').value);
-    sub('cost').value=String(model.creditsPerSecond*duration);
+    sub('cost').value=String(subscriptionTakeCost(model,duration));
     sub('quote-note').textContent=model.note+' Edit the per-take amount if your generation screen shows a different charge.';
   }else{
     sub('cost').value='';
@@ -298,7 +299,7 @@ function subSelectModel(){
   sub('seconds-wrap').hidden=!model;
   const plan=subPlan();
   const legacyExclusion=plan.id==='rw-legacy' && model?.id.startsWith('rw-veo');
-  const higgsEligible=plan.provider==='Higgsfield' && plan.id!=='hf-free' && plan.id!=='hf-starter';
+  const higgsEligible=plan.provider==='Higgsfield' && (model?.unlimitedPlans ? model.unlimitedPlans.includes(plan.id) : plan.id!=='hf-free' && plan.id!=='hf-starter');
   sub('mode-wrap').hidden=legacyExclusion || (!higgsEligible && !plan.canExplore);
   if(sub('mode-wrap').hidden)sub('mode').value='credits';
   sub('confirm').checked=false;

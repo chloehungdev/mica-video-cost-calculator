@@ -142,7 +142,7 @@ const bothInputs = ['image','text'];
 function runwayRoute(id,label,silentCredits,audioCredits,durations,detail,extra={}) {
   return {id,label,provider:'Runway API',resolution:'720p',workflows:bothInputs,durations,
     silentCredits,audioCredits,minimumCredits:0,imageCredits:0,source:'Runway API rate card',
-    url:runwayRateCard,capabilitiesUrl:'https://docs.dev.runwayml.com/assets/inputs/',detail,...extra};
+    url:runwayRateCard,capabilitiesUrl:'https://docs.dev.runwayml.com/api/',detail,...extra};
 }
 
 function falSeedance(id,label,endpoint,usdPerThousandTokens,maxDuration) {
@@ -159,7 +159,7 @@ const videoCatalog = [
   runwayRoute('rw-veo31-fast','Veo 3.1 Fast',10,15,[4,6,8],'Optional native audio changes the billed rate.'),
   runwayRoute('rw-veo31','Veo 3.1',20,40,[4,6,8],'Optional native audio changes the billed rate.'),
   runwayRoute('rw-kling3-standard','Kling 3.0 Standard',9,13,integerDurations(3,15),'Standard is the 720p tier. Native audio is optional.'),
-  runwayRoute('rw-grok15','Grok Imagine Video 1.5',16,16,integerDurations(1,15),'Native audio is optional. Starting from an image adds one credit to each paid take.',{imageCredits:1}),
+  runwayRoute('rw-grok15','Grok Imagine Video 1.5',null,16,integerDurations(1,15),'The direct endpoint generates native audio and exposes no mute switch. Starting from an image adds one credit per paid take.',{imageCredits:1}),
   runwayRoute('rw-seedance2','Seedance 2.0',30,30,integerDurations(4,15),'56-credit minimum per generation. Native audio is optional.',{minimumCredits:56}),
   runwayRoute('rw-seedance2-fast','Seedance 2.0 Fast',24,24,integerDurations(4,15),'44-credit minimum per generation. Native audio is optional.',{minimumCredits:44}),
   runwayRoute('rw-seedance2-mini','Seedance 2.0 Mini',15,15,integerDurations(4,15),'28-credit minimum per generation. Native audio is optional.',{minimumCredits:28}),
@@ -226,7 +226,22 @@ function runwayModel(id,label,creditsPerSecond,durations,plans,note) {
   return {id:'rw-'+id,provider:'Runway',label,creditsPerSecond,durations,plans,note,url:runwayRates};
 }
 const seedanceLengths = Array.from({length:11},(_,i)=>i+5);
+// These are whole generation quotes observed in the public web interface.
+// Keep clip length fixed until another setting has its own observed quote.
+const higgsSeedancePlans=['hf-plus','hf-ultra','hf-ultra-6000','hf-ultra-9000','hf-team','hf-scale'];
+const higgsSeedanceExamples = [[720,35],[1080,80]].map(([height,credits])=>({
+  id:'hf-seedance25-'+height,provider:'Higgsfield',label:'Seedance 2.5 · '+height+'p · 5s web quote',
+  durations:[5],creditsPerTake:credits,plans:higgsSeedancePlans,
+  unlimitedPlans:height===720?['hf-scale']:[],
+  note:'Observed 29 Nov 2026 on the signed-out web Generate button for one 5-second text-only take, 16:9, High bitrate, sound on. Your account may show a different quote.',
+  url:'https://higgsfield.ai/ai/video?model=seedance_2_5'
+}));
+function subscriptionTakeCost(model,seconds) {
+  if (!model.durations.includes(seconds)) throw new Error('Choose a documented length for this preset.');
+  return model.creditsPerTake ?? model.creditsPerSecond*seconds;
+}
 const subscriptionModels = [
+  ...higgsSeedanceExamples,
   runwayModel('gen4-turbo','Gen-4 Turbo',5,[5,10],['rw-free',...subscriptionPaid],'Image-to-video. Start with an image.'),
   runwayModel('gen4','Gen-4',12,[5,10],subscriptionPaid,'Image-to-video. Start with an image.'),
   runwayModel('gen45','Gen-4.5',12,[2,3,4,5,6,7,8,9,10],subscriptionPaid,'Text or image input.'),
@@ -423,6 +438,7 @@ function renderRoutes(){
       details.append(summary,createText('p',cost.join(' · ')),createText('p',row.detail));
       const source=createText('a',row.source||'Provider pricing');source.href=row.url;
       details.append(source);
+      if(row.capabilitiesUrl){const settings=createText('a','Supported request settings');settings.href=row.capabilitiesUrl;details.append(document.createTextNode(' · '),settings);}
       li.append(name,track,amount,details);list.append(li);
     }
     if(rows.length>6){
@@ -472,7 +488,7 @@ function subSetRate(){
   sub('confirm').checked=false;
   if(model){
     const duration=Number(sub('seconds').value);
-    sub('cost').value=String(model.creditsPerSecond*duration);
+    sub('cost').value=String(subscriptionTakeCost(model,duration));
     sub('quote-note').textContent=model.note+' Edit the per-take amount if your generation screen shows a different charge.';
   }else{
     sub('cost').value='';
@@ -486,7 +502,7 @@ function subSelectModel(){
   sub('seconds-wrap').hidden=!model;
   const plan=subPlan();
   const legacyExclusion=plan.id==='rw-legacy' && model?.id.startsWith('rw-veo');
-  const higgsEligible=plan.provider==='Higgsfield' && plan.id!=='hf-free' && plan.id!=='hf-starter';
+  const higgsEligible=plan.provider==='Higgsfield' && (model?.unlimitedPlans ? model.unlimitedPlans.includes(plan.id) : plan.id!=='hf-free' && plan.id!=='hf-starter');
   sub('mode-wrap').hidden=legacyExclusion || (!higgsEligible && !plan.canExplore);
   if(sub('mode-wrap').hidden)sub('mode').value='credits';
   sub('confirm').checked=false;

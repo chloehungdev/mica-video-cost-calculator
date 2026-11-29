@@ -31,7 +31,22 @@ function runwayModel(id,label,creditsPerSecond,durations,plans,note) {
   return {id:'rw-'+id,provider:'Runway',label,creditsPerSecond,durations,plans,note,url:runwayRates};
 }
 const seedanceLengths = Array.from({length:11},(_,i)=>i+5);
+// These are whole generation quotes observed in the public web interface.
+// Keep clip length fixed until another setting has its own observed quote.
+const higgsSeedancePlans=['hf-plus','hf-ultra','hf-ultra-6000','hf-ultra-9000','hf-team','hf-scale'];
+const higgsSeedanceExamples = [[720,35],[1080,80]].map(([height,credits])=>({
+  id:'hf-seedance25-'+height,provider:'Higgsfield',label:'Seedance 2.5 · '+height+'p · 5s web quote',
+  durations:[5],creditsPerTake:credits,plans:higgsSeedancePlans,
+  unlimitedPlans:height===720?['hf-scale']:[],
+  note:'Observed 29 Nov 2026 on the signed-out web Generate button for one 5-second text-only take, 16:9, High bitrate, sound on. Your account may show a different quote.',
+  url:'https://higgsfield.ai/ai/video?model=seedance_2_5'
+}));
+export function subscriptionTakeCost(model,seconds) {
+  if (!model.durations.includes(seconds)) throw new Error('Choose a documented length for this preset.');
+  return model.creditsPerTake ?? model.creditsPerSecond*seconds;
+}
 export const subscriptionModels = [
+  ...higgsSeedanceExamples,
   runwayModel('gen4-turbo','Gen-4 Turbo',5,[5,10],['rw-free',...subscriptionPaid],'Image-to-video. Start with an image.'),
   runwayModel('gen4','Gen-4',12,[5,10],subscriptionPaid,'Image-to-video. Start with an image.'),
   runwayModel('gen45','Gen-4.5',12,[2,3,4,5,6,7,8,9,10],subscriptionPaid,'Text or image input.'),

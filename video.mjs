@@ -65,7 +65,7 @@ const bothInputs = ['image','text'];
 function runwayRoute(id,label,silentCredits,audioCredits,durations,detail,extra={}) {
   return {id,label,provider:'Runway API',resolution:'720p',workflows:bothInputs,durations,
     silentCredits,audioCredits,minimumCredits:0,imageCredits:0,source:'Runway API rate card',
-    url:runwayRateCard,capabilitiesUrl:'https://docs.dev.runwayml.com/assets/inputs/',detail,...extra};
+    url:runwayRateCard,capabilitiesUrl:'https://docs.dev.runwayml.com/api/',detail,...extra};
 }
 
 function falSeedance(id,label,endpoint,usdPerThousandTokens,maxDuration) {
@@ -82,7 +82,7 @@ export const videoCatalog = [
   runwayRoute('rw-veo31-fast','Veo 3.1 Fast',10,15,[4,6,8],'Optional native audio changes the billed rate.'),
   runwayRoute('rw-veo31','Veo 3.1',20,40,[4,6,8],'Optional native audio changes the billed rate.'),
   runwayRoute('rw-kling3-standard','Kling 3.0 Standard',9,13,integerDurations(3,15),'Standard is the 720p tier. Native audio is optional.'),
-  runwayRoute('rw-grok15','Grok Imagine Video 1.5',16,16,integerDurations(1,15),'Native audio is optional. Starting from an image adds one credit to each paid take.',{imageCredits:1}),
+  runwayRoute('rw-grok15','Grok Imagine Video 1.5',null,16,integerDurations(1,15),'The direct endpoint generates native audio and exposes no mute switch. Starting from an image adds one credit per paid take.',{imageCredits:1}),
   runwayRoute('rw-seedance2','Seedance 2.0',30,30,integerDurations(4,15),'56-credit minimum per generation. Native audio is optional.',{minimumCredits:56}),
   runwayRoute('rw-seedance2-fast','Seedance 2.0 Fast',24,24,integerDurations(4,15),'44-credit minimum per generation. Native audio is optional.',{minimumCredits:44}),
   runwayRoute('rw-seedance2-mini','Seedance 2.0 Mini',15,15,integerDurations(4,15),'28-credit minimum per generation. Native audio is optional.',{minimumCredits:28}),
