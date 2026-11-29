@@ -4,6 +4,14 @@
 
 **How much should I budget for one clip my client actually keeps?** Choose your input, clip length and audio needs. Compare eligible routes in dollars, then change the paid takes per finished shot to match your own production experience.
 
+### How many usable clips will my Runway or Higgsfield plan cover?
+
+[**Choose your subscription and check your remaining credits →**](https://chloehungdev.github.io/mica-video-cost-calculator/#subscriptions)
+
+A Runway Standard balance of 625 credits covers 25 five-second Gen-4 Turbo attempts. Budget one retake per finished clip and you can plan for **12 finished clips**, with 25 credits left for one more attempt. Change the retake budget or enter the balance you actually have. On Higgsfield, use the price shown beside Generate for your exact settings. [Runway credit allowances](https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work) · [Runway Gen-4 rates](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4-Video) · [Higgsfield subscription terms](https://higgsfield.ai/pricing.md)
+
+[See the retake budget table and Higgsfield example](guides/subscription-video-credits.md).
+
 ![Seedance 2.0 at 720p on Runway Dev. One six-second Standard take costs $1.80. Two Fast takes cost $2.88.](assets/seedance-retakes.svg)
 
 ### [Reproduce the Seedance example](https://chloehungdev.github.io/mica-video-cost-calculator/?example=seedance#compare)
@@ -57,4 +65,4 @@ With $129.60 in costs, a 25% margin requires $172.80 in fees. A $116.27 quote pl
 
 ## Development
 
-Edit the assumptions in video.mjs or the interface in template.html, then run `node build.mjs` to regenerate the standalone page. Run `node --test video.test.mjs` to verify the examples. No installation step is required.
+Edit the assumptions in video.mjs or the interface in template.html, then run `node build.mjs` to regenerate the standalone page. Run `node --test *.test.mjs` to verify the examples. No installation step is required.
