@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI video cost calculator for Seedance, Kling, Veo and Runway · Mica</title>
-<meta name="description" content="Compare AI video API costs for the same shoot. Adjust clip length, audio and paid takes, see cost per kept shot, and inspect each provider's pricing source.">
+<meta name="description" content="Plan usable video clips from Higgsfield and Runway subscription credits or compare API costs for the same shoot. Adjust clip length, audio and paid takes, see cost per kept shot, and inspect each provider's pricing source.">
 <link rel="canonical" href="https://chloehungdev.github.io/mica-video-cost-calculator/">
 <style>
 :root{color-scheme:light;--paper:#f4f5ef;--sheet:#fff;--ink:#142d2c;--muted:#536763;--line:#cbd5cb;--night:#102d2c;--sea:#076a60;--lime:#d6f67a;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;font:16px/1.5 "DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:1rem}
@@ -16,10 +16,13 @@ section,.studio{background:var(--sheet);border:1px solid var(--line);border-radi
 @media(max-width:760px){.controls{grid-template-columns:repeat(3,minmax(0,1fr))}header{grid-template-columns:1.25fr .75fr}.chart-controls{align-self:start}}
 @media(max-width:550px){header{display:block}.hero-stat{margin-top:18px}.controls{grid-template-columns:repeat(2,minmax(0,1fr))}.controls label:first-child{grid-column:1/-1}.route{grid-template-columns:minmax(0,1fr) auto;gap:4px}.route-name{grid-column:1}.bar{grid-column:1/-1;grid-row:2;height:7px;margin-top:5px}.money{grid-column:2;grid-row:1}.source-panel{grid-row:3}.nav-links{font-size:.78rem}.chart-controls{display:grid;width:100%;grid-template-columns:1fr 1fr}.chart-top{align-items:start;display:grid}.comparison{padding:16px}.hero-stat strong{font-size:1.6rem}.setup{padding:16px}}
 @media(prefers-reduced-motion:no-preference){.bar i{animation:grow .22s ease-out;transform-origin:left}@keyframes grow{from{transform:scaleX(.96)}to{transform:scaleX(1)}}}
+
+.hero-actions{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin-top:15px}.hero-actions a:first-child{background:var(--sea);color:white;padding:9px 14px;border-radius:6px;font-weight:650;text-decoration:none}.hero-actions .example-link{margin:0}.nav-links{flex-wrap:wrap}
+.sub-wrap{padding:0;overflow:clip}.sub-head{padding:clamp(18px,3vw,32px) clamp(18px,3vw,32px) 0}.sub-head p{color:var(--muted);max-width:70ch;margin:.5rem 0 0}.sub-body{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,4vw,48px);padding:clamp(18px,3vw,32px);align-items:start}.sub-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.sub-wide{grid-column:1/-1}.sub-fields [hidden],.sub-summary [hidden]{display:none!important}.sub-fields .hint{font-weight:400}.sub-summary{border-radius:12px;background:var(--night);color:#f6f9ee;padding:clamp(18px,3vw,28px);min-width:0}.sub-count{font:700 clamp(2.6rem,6vw,4.5rem)/1.12 var(--mono);color:var(--lime);letter-spacing:-.06em;overflow-wrap:anywhere;margin:.5rem 0}.sub-summary p{font-size:.93rem;color:#d5e4da}.sub-divider{border:0;border-top:1px solid #526f64;margin:14px 0}.sub-summary a{color:#def59a}.sub-summary .legend{margin:.6rem 0}.sub-summary .sub-meter{height:12px;display:flex;background:#49625d;border-radius:2px;overflow:hidden;margin-top:16px}.sub-meter span:first-child{background:#8bdbc1}.sub-meter span:nth-child(2){background:repeating-linear-gradient(120deg,#457a69 0 3px,#b6dfbd 3px 6px)}.sub-summary .legend span:first-child::before{background:#8bdbc1}.sub-summary .legend span:nth-child(2)::before{background:repeating-linear-gradient(120deg,#457a69 0 3px,#b6dfbd 3px 6px)}.sub-summary .legend span:last-child::before{background:#49625d}.sub-proof{padding:0 clamp(18px,3vw,32px) 18px}.sub-proof summary{width:fit-content}.sub-proof p{margin:.5rem 0}.sub-check{display:flex;align-items:flex-start;gap:8px}.sub-check input{width:19px;min-height:19px;accent-color:var(--sea)}@media(max-width:760px){.sub-body{grid-template-columns:1fr}}@media(max-width:420px){.sub-fields{grid-template-columns:1fr}.nav-links{gap:8px}}
 </style></head><body>
-<nav aria-label="Calculator navigation"><a class="brand" href="https://mica-agent-lab.publicantelope5.chatgpt.site/"><span class="mark" aria-hidden="true"></span>Mica</a><div class="nav-links"><a href="#compare">Compare rates</a><a href="#wallet">Credit planner</a></div></nav>
+<nav aria-label="Calculator navigation"><a class="brand" href="https://mica-agent-lab.publicantelope5.chatgpt.site/"><span class="mark" aria-hidden="true"></span>Mica</a><div class="nav-links"><a href="#subscriptions">Subscription plans</a><a href="#compare">API comparison</a></div></nav>
 <main>
-<header><div><h1>AI video cost per usable shot</h1><p>Price the same shoot on Seedance, Kling, Veo and Runway. Count the takes you discard as well as the clips you deliver.</p><a class="example-link" href="?example=seedance#compare">Try the Seedance retake example →</a></div><div class="hero-stat"><span class="caption">Estimated project range · USD</span><strong id="quote-range">—</strong><small id="quote-basis" class="muted">Set your shoot to see eligible API routes.</small></div></header>
+<header><div><h1>AI video cost per usable shot</h1><p>Price the same shoot on Seedance, Kling, Veo and Runway. Count the takes you discard as well as the clips you deliver.</p><div class="hero-actions"><a href="#subscriptions">Plan my subscription credits</a><a class="example-link" href="?example=seedance#compare">Try the Seedance API example</a></div></div><div class="hero-stat"><span class="caption">Estimated project range · USD</span><strong id="quote-range">—</strong><small id="quote-basis" class="muted">Set your shoot to see eligible API routes.</small></div></header>
 <div id="compare" class="studio">
 <div class="setup"><h2>Set up your shoot</h2><div class="controls">
 <label>Starting material<select id="route-workflow"><option value="image">Starting image</option><option value="text">Text prompt</option></select></label>
@@ -35,7 +38,29 @@ section,.studio{background:var(--sheet);border:1px solid var(--line);border-radi
 </div></div><p id="route-status" class="chart-note" role="status"></p><div class="legend" id="route-legend"><span>First takes</span><span>Paid retakes</span></div><ol class="chart-list" id="route-list"></ol><button type="button" class="more" id="route-more" hidden></button><p class="chart-note">Rates checked 29 Nov 2026. Estimates cover generation at the listed API rates. Web-app credits, taxes, discounts and editing are outside the quote. Open pricing details for the rate and its source. Visual quality and queue times need a test shot.</p></div>
 </div>
 <noscript><p>The calculator requires JavaScript. Read the published prices directly at <a href="https://docs.dev.runwayml.com/guides/pricing/">Runway</a> and <a href="https://fal.ai/pricing">fal</a>.</p></noscript>
-<div id="wallet" class="tools-heading"><h2>Runway credit planner</h2><p>Have a Runway API balance? Compare what that wallet alone can fund on the four routes below.</p></div>
+
+<section id="subscriptions" class="sub-wrap" aria-labelledby="sub-title">
+<div class="sub-head"><h2 id="sub-title">How many usable clips can my plan cover?</h2><p>Choose the web subscription you generate with. Use your remaining balance and count each charged retake for one clip you keep.</p></div>
+<div class="sub-body">
+<div class="sub-fields">
+<label>Subscription provider<select id="sub-provider"></select></label>
+<label>Plan or wallet<select id="sub-plan"></select></label>
+<p id="sub-plan-note" class="hint sub-wide"></p>
+<label class="sub-wide">Video model or generator<select id="sub-model"></select></label>
+<label id="sub-seconds-wrap">Billed clip length<select id="sub-seconds"></select></label>
+<label id="sub-mode-wrap">Generation mode<select id="sub-mode"><option value="credits">Spend credits</option><option value="unlimited">Active unlimited mode</option></select></label>
+<label class="sub-wide sub-check" id="sub-confirm-wrap" hidden><input type="checkbox" id="sub-confirm"><span id="sub-confirm-label"></span></label>
+<label id="sub-balance-wrap">Available credits<input id="sub-balance" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sub-balance-note"></label>
+<label id="sub-cost-wrap">Credits per charged take<input id="sub-cost" type="text" inputmode="decimal" autocomplete="off" aria-describedby="sub-quote-note" placeholder="From your Generate button"></label>
+<label id="sub-retakes-wrap">Retakes per usable clip<input id="sub-retakes" type="number" step="1" min="0" max="1000" value="1"></label>
+<p class="sub-wide hint" id="sub-quote-note"></p>
+<p class="sub-wide hint" id="sub-balance-note">Replace the plan allowance with your current balance to account for other work, top-ups or a shared wallet.</p>
+</div>
+<div class="sub-summary" aria-live="polite" aria-atomic="true"><span class="caption" id="sub-kind">Usable clips from this balance</span><div class="sub-count" id="sub-count">—</div><p id="sub-status"></p><div id="sub-breakdown" hidden><div class="sub-meter" aria-hidden="true"><span id="sub-first-bar"></span><span id="sub-retry-bar"></span></div><div class="legend" aria-hidden="true"><span>First takes</span><span>Retakes</span><span>Left over</span></div><p id="sub-allocation"></p><hr class="sub-divider"><p id="sub-contrast"></p></div></div>
+</div>
+<div class="sub-proof"><p class="hint">Worked example · Runway Standard starts with 625 credits. A five-second Gen-4 Turbo take costs 25. With one paid retake per keeper, you can plan 12 usable clips and leave 25 credits.</p><details open><summary>What “unlimited” means on this plan</summary><p id="sub-terms"></p><p class="hint" id="sub-sources"></p></details></div>
+</section>
+<div id="wallet" class="tools-heading"><h2>Runway API credit planner</h2><p>Have a Runway API balance? Compare what that wallet alone can fund on the four routes below.</p></div>
 <section><h2>Plan the shoot</h2><p>Prices are USD estimates for the Runway API. Use your planned clip length and count each finished shot once.</p><div class="grid"><label>Starting point<select id="workflow"></select></label><label>Seconds billed per take<select id="seconds"><option>4</option><option selected>6</option><option>8</option></select></label><label>Finished shots<input id="shots" type="number" min="1" max="100000" value="4"></label></div></section>
 <section><h2>Paid takes per finished shot</h2><p>Include the first attempt. If one model needs four tries and another usually needs one, enter those figures separately. Start at three until you have your own measurements.</p><div id="models"></div></section>
 <section><h2>Will my credits cover the shoot?</h2><p>Enter your remaining Runway API credits to see how many finished shots each model could cover at your planned take count.</p><label>Available credits (optional)<input id="budget" type="text" inputmode="numeric" placeholder="e.g. 500"></label></section>
@@ -233,4 +258,122 @@ el('override-takes').addEventListener('input',()=>{
 });
 el('route-more').addEventListener('click',()=>{showAllRoutes=!showAllRoutes;renderRoutes()});
 renderRoutes();
+const sub = id => document.getElementById('sub-'+id);
+const subFormat = value => value.toLocaleString('en-US', {maximumFractionDigits:3});
+const subQuantity = (n, singular, plural=singular+'s') => subFormat(n)+' '+(n===1?singular:plural);
+const subOfficials = {
+  Higgsfield:['Higgsfield unlimited access','https://higgsfield.ai/creator-hub/help-center/credits/what-are-unlimited-models-and-which-plans-include-them'],
+  Runway:['Runway Unlimited Mode','https://help.runwayml.com/hc/en-us/articles/54428296933011-Generating-in-Unlimited-Mode']
+};
+function subPlan(){return subscriptionPlans.find(plan=>plan.id===sub('plan').value)}
+function subModel(){return subscriptionModels.find(model=>model.id===sub('model').value)}
+function subOption(select,value,label){select.add(new Option(label,value))}
+function subSources(){
+  const plan=subPlan(),model=subModel(),sources=sub('sources');
+  sources.replaceChildren(document.createTextNode('Terms checked 29 Nov 2026. '));
+  const links=plan.url?[['Plan allowance',plan.url]]:[];
+  if(model?.url)links.push(['Generation rate',model.url]);
+  if(subOfficials[plan.provider])links.push(subOfficials[plan.provider]);
+  links.forEach(([label,url],index)=>{
+    if(index)sources.append(document.createTextNode(' · '));
+    const a=document.createElement('a');a.textContent=label;a.href=url;sources.append(a);
+  });
+}
+function subSetRate(){
+  const model=subModel();
+  sub('confirm').checked=false;
+  if(model){
+    const duration=Number(sub('seconds').value);
+    sub('cost').value=String(model.creditsPerSecond*duration);
+    sub('quote-note').textContent=model.note+' Edit the per-take amount if your generation screen shows a different charge.';
+  }else{
+    sub('cost').value='';
+    sub('quote-note').textContent='Choose your duration, resolution and sound in the generator. Enter the full credit charge for one take at those settings. Count takes that remain charged after refunds.';
+  }
+  subSources();subRender();
+}
+function subSelectModel(){
+  const model=subModel(),seconds=sub('seconds');seconds.replaceChildren();
+  if(model)for(const n of model.durations)subOption(seconds,String(n),n+' seconds');
+  sub('seconds-wrap').hidden=!model;
+  const plan=subPlan();
+  const legacyExclusion=plan.id==='rw-legacy' && model?.id.startsWith('rw-veo');
+  const higgsEligible=plan.provider==='Higgsfield' && plan.id!=='hf-free' && plan.id!=='hf-starter';
+  sub('mode-wrap').hidden=legacyExclusion || (!higgsEligible && !plan.canExplore);
+  if(sub('mode-wrap').hidden)sub('mode').value='credits';
+  sub('confirm').checked=false;
+  subSetRate();
+}
+function subSelectPlan(){
+  const plan=subPlan();sub('plan-note').textContent=(plan.credits==null?'':subFormat(plan.credits)+' credits · '+plan.period+'. ')+plan.note;
+  sub('balance').value=plan.credits==null?'':String(plan.credits);
+  sub('model').replaceChildren();
+  for(const model of subscriptionModels.filter(m=>m.provider===plan.provider&&m.plans.includes(plan.id)))subOption(sub('model'),model.id,model.label);
+  if(plan.provider==='Higgsfield'){
+    for(const name of ['Seedance','Kling','Veo'])subOption(sub('model'),'quoted-'+name,name+' · use my quoted cost');
+  }
+  subOption(sub('model'),'custom','Other model · use my quoted cost');
+  if(plan.provider==='Runway' && Array.from(sub('model').options).some(o=>o.value==='rw-gen4-turbo'))sub('model').value='rw-gen4-turbo';
+  sub('mode').value='credits';sub('mode-wrap').hidden=plan.provider!=='Higgsfield'&&!plan.canExplore;
+  sub('terms').textContent=plan.provider==='Higgsfield'?
+    'On higgsfield.ai, an active Unlimited entitlement can cover a specific model, resolution and time window in a relaxed queue. The Generate button shows whether this run is covered. Priority credit mode and automated generation through MCP, CLI, Canvas or Supercomputer spend credits. Check your plan card for separate capped free-generation pools.':
+    plan.provider==='Runway'?(plan.id==='rw-legacy'?
+    'Legacy Unlimited offers Explore Mode on supported models, with relaxed processing and limited simultaneous generations. Credit Mode spends your balance. Confirm Explore eligibility in your account. Runway announced a transition to Max on 30 November 2026.':
+    'Runway Pro and Max can offer Unlimited Mode for eligible models and tools. Look for the Unlimited option on your current generation screen. Credit Mode spends your balance. Unlimited Mode can have longer waits and fewer simultaneous jobs.'):
+    'Use the allowance and charge shown by your own provider. Verify model eligibility, expiration, usage caps, speed and concurrency in that plan before promising a delivery date.';
+  if(plan.id==='hf-team')sub('terms').textContent+=' The US Team offer lists Seedance 2.0 at up to 720p and 15 seconds, one job per member. Monthly billing includes 7 days and annual billing includes 14 days.';
+  if(plan.id==='hf-scale')sub('terms').textContent+=' The US Scale offer lists Seedance 2.5 at up to 720p and 25 seconds, one job per member. Monthly billing includes 7 days and annual billing includes 30 days.';
+  sub('confirm-label').textContent=plan.provider==='Runway'?(plan.id==='rw-legacy'?'I confirmed Explore Mode is active for this model in my legacy workspace.':'My Runway session shows Unlimited Mode is active for this model and settings.'):'I confirmed Unlimited is active for this model and resolution on higgsfield.ai during my planned shoot.';
+  subSelectModel();
+}
+function subSelectProvider(){
+  const provider=sub('provider').value;
+  sub('plan').replaceChildren();
+  for(const plan of subscriptionPlans.filter(p=>p.provider===provider))subOption(sub('plan'),plan.id,plan.label);
+  if(provider==='Runway')sub('plan').value='rw-standard';
+  if(provider==='Higgsfield')sub('plan').value='hf-plus';
+  subSelectPlan();
+}
+function subRender(){
+  const relaxed=sub('mode').value==='unlimited'&&!sub('mode-wrap').hidden;
+  sub('confirm-wrap').hidden=!relaxed;sub('cost-wrap').hidden=relaxed;
+  sub('balance-wrap').hidden=relaxed;sub('balance-note').hidden=relaxed;sub('quote-note').hidden=relaxed;
+  sub('retakes-wrap').hidden=relaxed;
+  sub('breakdown').hidden=true;
+  sub('kind').textContent=relaxed?'Credit use per covered take':'Usable clips from this balance';
+  sub('count').textContent='—';
+  if(relaxed){
+    if(!sub('confirm').checked){sub('status').textContent='Check your active model entitlement before using the unlimited estimate.';return}
+    sub('count').textContent='0 credits';
+    sub('status').textContent='Covered generations and retakes use the relaxed queue. Your credit balance sets no clip count here. Wait time, parallel jobs, expiry and your own acceptance rate determine how many clips you can finish.';
+    return;
+  }
+  if(sub('cost').value.trim()===''){sub('status').textContent='Enter the credits shown for one generation to see your budget in clips.';return}
+  if(sub('balance').value.trim()===''){sub('status').textContent='Enter the credits currently available in this wallet.';return}
+  try{
+    const balance=Number(sub('balance').value);
+    const cost=Number(sub('cost').value);
+    const inputs={balance:sub('balance').value,cost:sub('cost').value,retakes:sub('retakes').value};
+    const q=quoteSubscription(inputs);
+    sub('count').textContent=subFormat(q.clips);
+    sub('status').textContent=subQuantity(q.attempts,'paid take')+' available · '+subQuantity(q.takes,'take')+' per usable clip · '+subQuantity(q.costPerClip,'credit')+' per usable clip.';
+    const first=q.clips*cost,retries=first*(q.takes-1);
+    sub('first-bar').style.width=(balance?100*first/balance:0)+'%';
+    sub('retry-bar').style.width=(balance?100*retries/balance:0)+'%';
+    sub('allocation').textContent=subFormat(first)+' credits for first takes + '+subFormat(retries)+' for retakes. '+subQuantity(q.remainder,'credit')+' left after budgeting for whole clips.';
+    sub('contrast').textContent=q.takes===1?'Budgeting for one retake on every clip would leave room for '+subQuantity(Math.floor(q.attempts/2),'usable clip')+'.':'If every first take passed, this balance would cover '+subQuantity(q.attempts,'usable clip')+'.';
+    sub('breakdown').hidden=false;
+  }catch(error){sub('status').textContent=error.message;}
+}
+for(const provider of new Set(subscriptionPlans.map(plan=>plan.provider)))subOption(sub('provider'),provider,provider==='Other'?'Other subscription':provider);
+sub('provider').value='Runway';
+sub('provider').addEventListener('change',subSelectProvider);
+sub('plan').addEventListener('change',subSelectPlan);
+sub('model').addEventListener('change',subSelectModel);
+sub('seconds').addEventListener('change',subSetRate);
+sub('mode').addEventListener('change',()=>{sub('confirm').checked=false;subRender()});
+sub('confirm').addEventListener('change',subRender);
+for(const field of ['cost','balance','retakes'])sub(field).addEventListener('input',subRender);
+subSelectProvider();
+
 </script></body></html>
