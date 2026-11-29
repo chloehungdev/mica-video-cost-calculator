@@ -19,6 +19,8 @@ Prices use [Runway’s standard API pricing](https://docs.dev.runwayml.com/guide
 
 ## Did the right project files reach your editor?
 
+[Find the wrong take in two folders with the same file count and size](guides/verify-editor-delivery.md). Download the fictional delivery, compare it, and check your result against the expected receipt.
+
 [Try a sample delivery in Mica Project History](https://chloehungdev.github.io/mica-video-cost-calculator/project-history/?utm_source=github&utm_medium=readme). Compare approved files with a receiving folder, see what changed or went missing, and restore a saved version. The free tool runs locally in your browser. No account or API key.
 
 ## Where did my Runway API credits go?
