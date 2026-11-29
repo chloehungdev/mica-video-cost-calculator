@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mica Shot Preflight for Chrome | Check AI video credits before Generate</title><meta name="description" content="Set your own per-take credit limit and required aspect ratio. Review a visible Higgsfield or Runway video generation before spending.">
+<style>
+:root{color-scheme:dark;font:17px/1.55 system-ui,sans-serif;color:#edf6f2;background:#0b1719}*{box-sizing:border-box}body{margin:0}main{max-width:900px;margin:auto;padding:clamp(20px,6vw,76px) 20px}header{display:flex;gap:10px;align-items:center;color:#96ffe0;font-weight:650}img{max-width:100%}h1,h2{line-height:1.05;letter-spacing:-.045em;text-wrap:balance}h1{font-size:clamp(40px,7vw,74px);margin:48px 0 12px}h2{font-size:clamp(25px,4vw,38px);margin:36px 0 12px}p,li{max-width:68ch}a{color:#a4f6da;text-underline-offset:3px}.cta{display:inline-block;padding:12px 19px;border-radius:8px;color:#102326;background:#a4f6da;font-weight:700;text-decoration:none}.rule{border-top:1px solid #45615f;margin:32px 0}ol{padding-left:1.5rem}li{padding:4px}code{overflow-wrap:anywhere}a:focus-visible,summary:focus-visible{outline:3px solid #ffd699;outline-offset:4px}small{color:#c3d2d0}figure{margin:24px 0}figure img{border-radius:10px;border:1px solid #466;display:block}figcaption{font-size:.9rem;color:#c3d2d0;margin-top:6px}
+</style><main>
+<header><img src="source/icon48.png" width="32" height="32" alt="">Mica · Shot Preflight</header>
+<h1>Check the take before you spend the credits.</h1>
+<p>Set the most you’ll spend on one video generation and the frame shape your client needs. On supported Higgsfield and Runway video screens, Mica reads the visible settings when you click Generate. You can also open a review from the extension without starting a job.</p>
+<p><a class="cta" href="mica-shot-preflight.zip" download>Download Chrome preview</a></p>
+<small>Desktop Chrome · Free preview · Manual setup once</small>
+<h2>Get it running</h2>
+<ol><li>Download the ZIP and unzip it. Keep the extracted folder on your computer.</li><li>Open <code>chrome://extensions</code> in Chrome. Turn on <strong>Developer mode</strong>, choose <strong>Load unpacked</strong>, and select the extracted folder containing <code>manifest.json</code>.</li><li>Reload the video generator if it was already open. From Chrome’s puzzle-piece menu, open <strong>Mica Shot Preflight</strong>. Set your per-generation cap and required frame shape, then save. Each provider has its own limit.</li><li>Choose <strong>Review this tab</strong> for a dry run. On supported screens the Generate button also opens the review.</li></ol>
+<div class="rule"></div>
+<h2>What counts as expensive?</h2>
+<p>You decide. For an eight-ad budget of 3,000 credits, with four shots per ad and three paid takes per shot, the ceiling is <strong>31.25 credits per take</strong>. Enter that cap and your required aspect ratio. A price that fits another creator’s budget can still break yours.</p>
+<p>One observed Higgsfield Seedance 2.5 setup showed 80 credits at 1080p and 35 at 720p. Both exceed that ceiling. A cheaper draft can help you check timing, but a lower-resolution render may be unsuitable for the final delivery. Generation speed and visual quality depend on the shot and queue.</p>
+<h2>What happened on real Generate buttons?</h2>
+<p>On 29 November 2026 we set a 30-credit cap in a clean Chrome profile and clicked Generate on the signed-out web composers. No job was submitted.</p>
+<figure><a href="higgsfield-check.webp"><img src="higgsfield-check.webp" loading="lazy" alt="Higgsfield confirmation stopped: Seedance 2.5, five seconds, 1080p, 16:9; 80 credits quoted against a 30-credit cap."></a><figcaption>Higgsfield showed 80 credits. Even the previously observed 35-credit draft would exceed this cap.</figcaption></figure>
+<figure><a href="runway-check.webp"><img src="runway-check.webp" loading="lazy" alt="Runway preflight on Seedance 2.5 stopped because the guest Generate button did not show a credit quote."></a><figcaption>Runway’s guest screen showed the shot settings and omitted a credit quote. The check allowed cancellation only.</figcaption></figure>
+<h2>Which model delivers more usable clips?</h2>
+<p>Open <strong>Compare my tested models</strong> in the extension and enter two batches from the same wallet. Only compare clips that met the same client brief and quality threshold. Mica shows credits per accepted clip and accepted clips per hour. This uses your own results, including retakes and queue time. Figures you enter here clear when you close the popup.</p>
+<h2>Coverage and privacy</h2>
+<p>The extension checks recognized Generate controls in the supported desktop video composers. When a required setting or the price is missing, the review tells you what it could read. Use the provider’s own billing settings for an account-wide spending limit. API calls, mobile apps, other tools and jobs already queued run outside this check.</p>
+<p>Your rules stay in Chrome. The extension uses no analytics or payment credentials. It does not upload prompts, footage or quotes. Disable or remove it at <code>chrome://extensions</code>.</p>
+<p><a href="https://github.com/chloehungdev/mica-video-cost-calculator/tree/main/preflight/chrome/source">Inspect the extension source</a> · <a href="../../#subscriptions">Plan a monthly credit budget</a></p>
+</main></html>

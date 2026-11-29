@@ -12,7 +12,7 @@ On Runway Standard, a full 625-credit balance buys **25 five-second Gen-4 Turbo 
 
 ## What if I use Seedance through Higgsfield?
 
-On November 29, 2026, the signed-out Higgsfield Generate button showed these two whole-take quotes for Seedance 2.5. Both were text-only, five seconds, 16:9, High bitrate, sound on. Eight ads with four shots per ad and three charged attempts per shot require **96 paid generations**. [Higgsfield video generator](https://higgsfield.ai/ai/video?model=seedance_2_5)
+On November 29, 2026, the signed-out Higgsfield Generate button showed these two whole-take quotes for Seedance 2.5. Both were text-only, five seconds, 16:9, High bitrate, audio setting unverified. Eight ads with four shots per ad and three charged attempts per shot require **96 paid generations**. [Higgsfield video generator](https://higgsfield.ai/ai/video?model=seedance_2_5)
 
 | Resolution | Displayed credits per 5s take | Credits for 96 takes | Whole usable clips from 3,000 credits at 3 takes each |
 |---|---:|---:|---:|
