@@ -69,4 +69,6 @@ Edit the assumptions in video.mjs or the interface in template.html, then run `n
 
 ## Check a shot before submission
 
+[**Use Shot Preflight in Chrome**](https://chloehungdev.github.io/mica-video-cost-calculator/preflight/chrome/). Set a credit cap and required frame shape without writing code. See the intercepted Higgsfield and Runway workflows before installing.
+
 The experimental, free [shot preflight CLI](preflight/) runs offline with Node.js. Feed it an approved aspect ratio, per-take credit limit, wallet name and quoted request. An adapter can use its exit code to block a mismatched shot before submitting it. The example works without an API key.
