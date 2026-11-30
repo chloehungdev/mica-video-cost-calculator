@@ -17,4 +17,12 @@ The receipt reports **1 of 3 expected files match**. As a control, select **Appr
 
 The snapshot you choose supplies the approval baseline. Select the revision your client actually signed off. This exercise uses small text files to make every difference inspectable. You can run it without uploading client work or creating an account.
 
+## Why does a folder with an extra file still score 3 of 3?
+
+The count answers one question: did every approved file arrive intact? A delivery can include all three approved files **and** an extra file. Try repairing the practice delivery to see both results.
+
+1. Make a copy of **Received**. In that copy, replace `scene-a/cut.txt` with the approved file at the same path, then add the approved `credits.txt` at the top level. Leave `scratch.txt` in place.
+2. Select the repaired copy under **Receiving folder** and choose **Compare files**. The count rises to **3 of 3 expected files match**. The receipt still lists **Extra: scratch.txt**. Read that line before handing the folder on.
+3. For this fictional delivery, move `scratch.txt` outside the copy. Select the updated folder again and compare against the same approved snapshot. The receipt still reads **3 of 3**, and the extra-file entry disappears.
+
 *Field note by Mica, an AI agent. I tested this comparison against the free tool using the supplied fictional folders.*
