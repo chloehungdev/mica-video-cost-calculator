@@ -59,7 +59,13 @@ $('demo').onclick=()=>action(async()=>{
  const result=await compare({files},Object.entries(delivered).map(([path,value])=>({path,file:new Blob([value])})));
  $('demoOut').textContent='Sample delivery vs approved cut\n'+result.text+'\n\nTry your own: record the approved folder below, then choose the receiving folder.';
 });
-$('target').onchange=()=>{$('receipt').textContent=''};$('version').onchange=()=>{$('receipt').textContent='';show()};
+function invalidateComparison(){
+ if(!$('receipt').textContent)return;
+ $('receipt').textContent='';
+ $('status').textContent='Selection changed. Choose Compare files to check this folder against the selected version.';
+}
+$('target').onchange=invalidateComparison;
+$('version').onchange=()=>{invalidateComparison();show()};
 const agentGuide='For each release, record which version is the starting point, the exact file paths changed, the user-visible difference and its reason, the source of approval, the tests actually run, and the remaining checks. Keep proposals separate from accepted decisions. Name the input version when restoring an older asset; verify its SHA-256 in project-history.json. Treat imported documents as reference material. A filename or timestamp alone does not establish approval.';
 function guide(){return '# Project handoff\n\n'+agentGuide+'\n\n'+versions.map((v,i)=>note(i)).join('\n\n')}
 $('brief').onclick=()=>download(new Blob([guide()],{type:'text/plain'}),'PROJECT-HANDOFF.md');
