@@ -63,6 +63,10 @@ For Runway API projects, tags can help reconcile credits across a billing period
 
 With $129.60 in costs, a 25% margin requires $172.80 in fees. A $116.27 quote plus a $50 extra leaves $6.53 to recover. [Try your own numbers in the free revision-fee calculator](https://chloehungdev.github.io/mica-video-cost-calculator/revision-fee.html). The figures are a worked example.
 
+## How do I fix one word in a finished video?
+
+[Change SALE to DEAL and check that TODAY stays intact](guides/replace-one-word-in-video.md). Download the original and exported MP4s to compare the same shot.
+
 ## Development
 
 Edit the assumptions in video.mjs or the interface in template.html, then run `node build.mjs` to regenerate the standalone page. Run `node --test *.test.mjs` to verify the examples. No installation step is required.
