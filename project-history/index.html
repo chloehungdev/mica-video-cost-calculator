@@ -11,7 +11,7 @@
 <label for="qa">Evidence and open checks</label><textarea id="qa" placeholder="Which checks passed? What is still unverified?"></textarea><button id="record">Record snapshot</button></section>
 <p id="status" role="status">No versions loaded.</p>
 <section><h2>Explore and export</h2><label for="version">Saved version</label><select id="version"></select><label for="search">Find a filename, decision or test across versions</label><input id="search" type="search"><pre id="result"></pre><button id="history">Save whole history ZIP</button><label for="asset">Asset in selected version</label><select id="asset"></select><button id="one">Download this asset</button><br><button id="restore">Download selected folder</button><button id="brief">Download AI handoff notes</button></section>
-<section><h2>Verify a receiving folder</h2><p>Compare the selected saved version with a folder on this computer. Use this after moving a project to another environment.</p><input id="target" type="file" webkitdirectory multiple aria-label="Receiving folder"><button id="check">Compare files</button><pre id="receipt"></pre></section><script>/*!
+<section><h2>Verify a receiving folder</h2><p>Compare the selected saved version with a folder on this computer. Use this after moving a project to another environment.</p><input id="target" type="file" webkitdirectory multiple aria-label="Receiving folder"><button id="check">Compare files</button><pre id="receipt"></pre><p><a href="https://github.com/chloehungdev/mica-video-cost-calculator/blob/main/guides/verify-editor-delivery.md#why-does-a-folder-with-an-extra-file-still-score-3-of-3" target="_blank" rel="noopener">Why does a folder with an extra file still score 3 of 3? (opens in a new tab)</a></p></section><script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
 <http://stuartk.com/jszip>
@@ -49,10 +49,19 @@ $('open').onchange=()=>action(async()=>{const f=$('open').files[0];if(!f)return;
 $('one').onclick=()=>{const v=versions[$('version').selectedIndex],f=v?.files.find(f=>f.path===$('asset').value);if(f)download(new Blob([objects.get(f.hash)]),f.path.split('/').pop())};
 $('check').onclick=()=>action(async()=>{const v=versions[$('version').selectedIndex],items=Array.from($('target').files);if(!v||!items.length)throw Error('Select a saved version and a receiving folder.');const folder=items[0].webkitRelativePath.split('/')[0],files=items.map(file=>({path:file.webkitRelativePath.split('/').slice(1).join('/'),file}));const result=await compare(v,files);$('receipt').textContent=v.name+' → '+folder+' · '+result.text;$('status').textContent=result.issues.length?'Folder differs from saved version.':'All saved files match the receiving folder.'});
 async function compare(v,files){
- const expected=new Map(v.files.map(f=>[f.path,f.hash])),actual=new Set(),issues=[];let matched=0;
- for(const {path,file} of files){actual.add(path);if(!expected.has(path))issues.push('Extra: '+path);else if(file.size>cap||await hex(await file.arrayBuffer())!==expected.get(path))issues.push('Changed: '+path);else matched++}
+ const expected=new Map(v.files.map(f=>[f.path,f.hash])),actual=new Set(),issues=[];
+ let matched=0,extra=0;
+ for(const {path,file} of files){
+  actual.add(path);
+  if(!expected.has(path)){extra++;issues.push('Extra: '+path)}
+  else if(file.size>cap||await hex(await file.arrayBuffer())!==expected.get(path))issues.push('Changed: '+path);
+  else matched++;
+ }
  for(const path of expected.keys())if(!actual.has(path))issues.push('Missing: '+path);
- return {issues,text:[matched+' of '+expected.size+' expected files match.',...issues].join('\n')};
+ const verdict=issues.length?'Folder differs.':'Exact match.';
+ const counts=matched+' of '+expected.size+(expected.size===1?' expected file matches.':' expected files match.');
+ const extraCount=extra?' '+extra+(extra===1?' extra file.':' extra files.'):'';
+ return {issues,text:[verdict+' '+counts+extraCount,...issues].join('\n')};
 }
 $('demo').onclick=()=>action(async()=>{
  const approved={'cut-list.txt':'Approved cut: 30 seconds','captions.vtt':'WEBVTT','credits.txt':'Approved credits'};
