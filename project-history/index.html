@@ -38,7 +38,21 @@ function show(){assetChoices();const q=$('search').value.trim().toLowerCase(),i=
 function selected(){return Array.from($('folder').files).map(f=>({file:f,path:f.webkitRelativePath.split('/').slice(1).join('/')}))}
 $('folder').onchange=()=>{$('review').textContent=selected().map(f=>f.path).join('\n')};$('version').onchange=$('search').oninput=show;
 function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-async function action(fn){if(busy)return;busy=true;for(const k of ['open','record','history','restore','brief','folder','version','target','check','demo'])$(k).disabled=true;try{await fn()}catch(e){$('status').textContent=e.message}finally{busy=false;for(const k of ['open','record','folder','version','target','check','demo'])$(k).disabled=false;refresh($('version').selectedIndex)}}
+async function action(fn){
+ if(busy)return;
+ const trigger=document.activeElement;
+ busy=true;
+ for(const k of ['open','record','history','restore','brief','folder','version','target','check','demo'])$(k).disabled=true;
+ try{await fn()}catch(e){$('status').textContent=e.message}
+ finally{
+  busy=false;
+  for(const k of ['open','record','folder','version','target','check','demo'])$(k).disabled=false;
+  refresh($('version').selectedIndex);
+  if(document.activeElement===document.body && trigger?.isConnected && trigger.matches('button:enabled,input:enabled,select:enabled')){
+   trigger.focus({preventScroll:true});
+  }
+ }
+}
 $('record').onclick=()=>action(async()=>{const entries=selected(),name=$('name').value.trim(),notes=$('notes').value,qa=$('qa').value;if(!entries.length||!name)throw Error('Choose a folder and give this version a name.');if(versions.some(v=>v.name===name))throw Error('Choose a unique version name.');if(entries.reduce((a,e)=>a+e.file.size,0)>cap)throw Error('Folder exceeds the 250 MiB snapshot limit.');const next=new Map(objects),files=[];let size=[...next.values()].reduce((a,b)=>a+b.byteLength,0);
  for(const entry of entries){if(!validPath(entry.path))throw Error('Unsupported file path: '+entry.path);const bytes=await entry.file.arrayBuffer(),hash=await hex(bytes);if(!next.has(hash)){size+=bytes.byteLength;if(size>cap)throw Error('History exceeds 250 MiB of distinct file data.');next.set(hash,bytes)}files.push({path:entry.path,hash})}
  files.sort((a,b)=>a.path.localeCompare(b.path));versions.push({name,notes,qa,root:entries[0].file.webkitRelativePath.split('/')[0],time:new Date().toISOString(),files});objects=next;$('receipt').textContent='';refresh();$('status').textContent='Recorded '+name+' · '+files.length+' files. Save your history ZIP.';for(const k of ['folder','name','notes','qa'])$(k).value='';$('review').textContent='';});
